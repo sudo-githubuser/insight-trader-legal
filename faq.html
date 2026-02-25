@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - Trader Insight</title>
+    <meta name="description" content="Frequently Asked Questions about Trader Insight trade journal and analytics app.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #e8f0fe;
+            --bg: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #555;
+            --border: #e0e0e0;
+            --card-bg: #f9fafb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .nav {
+            background: #1a1a2e;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a.active {
+            color: white;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 2px;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        .content h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .faq-category {
+            margin-top: 28px;
+        }
+
+        .faq-category-title {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 14px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .faq-item.open .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 16px 14px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 600px) {
+            .content h1 {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav">
+        <a href="index.html" class="nav-brand">Trader Insight</a>
+        <div class="nav-links">
+            <a href="terms.html">Terms</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="faq.html" class="active">FAQs</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1>Frequently Asked Questions</h1>
+        <p class="subtitle">Find answers to common questions about Trader Insight</p>
+
+        <!-- General -->
+        <div class="faq-category">
+            <div class="faq-category-title">General</div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">What is Trader Insight?</div>
+                <div class="faq-answer">Trader Insight is a personal trade journaling and analytics app. It helps you
+                    track, analyze, and review your trading performance with advanced analytics, AI-powered insights,
+                    and detailed charts. It is NOT a trading platform, broker, or financial advisor.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Is Trader Insight a financial advisory service?
+                </div>
+                <div class="faq-answer">No. Trader Insight is purely a journaling and analytics tool. All insights,
+                    projections, and statistical analyses are for informational and educational purposes only. They do
+                    not constitute financial advice. Always do your own research (DYOR) and consult a SEBI-registered
+                    investment advisor before making financial decisions.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Who should use this app?</div>
+                <div class="faq-answer">Trader Insight is designed for retail traders and investors in India (and
+                    worldwide) who want to track their trades, understand their performance patterns, and improve their
+                    trading discipline. You must be at least 18 years old to use the app.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Does the app connect to my Demat or trading account?
+                </div>
+                <div class="faq-answer">No. The app does not connect to any Demat account, brokerage account, or trading
+                    platform. All trade data is entered manually by you or imported from CSV/JSON files.</div>
+            </div>
+        </div>
+
+        <!-- Data & Privacy -->
+        <div class="faq-category">
+            <div class="faq-category-title">Data &amp; Privacy</div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Where is my data stored?</div>
+                <div class="faq-answer">All your data is stored locally on your device. We do not upload your trade
+                    data, journal entries, or analytics to any cloud server. Your data stays entirely on your phone.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">What happens to my data if I uninstall the app?
+                </div>
+                <div class="faq-answer">If you uninstall the app, all locally stored data will be permanently deleted.
+                    We cannot recover it. We strongly recommend using the Export Data feature in Settings to regularly
+                    backup your data.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Can you see my trades or portfolio?</div>
+                <div class="faq-answer">No. We have zero access to your trade data. Everything is stored locally on your
+                    device and never transmitted to our servers.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Is my data secure?</div>
+                <div class="faq-answer">Yes. Data is stored in encrypted local storage. Additionally, you can enable PIN
+                    lock and biometric authentication (fingerprint/face) in Settings for extra protection.</div>
+            </div>
+        </div>
+
+        <!-- AI Insights & Analytics -->
+        <div class="faq-category">
+            <div class="faq-category-title">AI Insights &amp; Analytics</div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">How do AI Insights work?</div>
+                <div class="faq-answer">AI Insights analyze your past trade data using statistical models - including
+                    pattern recognition, Bayesian probability, association rule mining, Monte Carlo simulation, and
+                    regression analysis. All computations run locally on your device. No data is sent to any external AI
+                    service.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Should I trust the AI Insights for making trading
+                    decisions?</div>
+                <div class="faq-answer">No. AI Insights are for informational and educational purposes only. They are
+                    based on your historical data and statistical patterns, NOT predictions of future performance. Past
+                    results do not guarantee future outcomes. Always do your own research and exercise independent
+                    judgment.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">What is Monte Carlo simulation in the app?</div>
+                <div class="faq-answer">Monte Carlo simulation runs 1000 randomized projections of your future equity
+                    based on your historical trade performance. It shows probability of profit, potential drawdowns, and
+                    risk scenarios. This is a statistical tool for understanding possibilities, NOT a prediction.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">How many trades do I need for meaningful insights?
+                </div>
+                <div class="faq-answer">Different features require different minimums:
+                    - Basic analytics: 5+ trades
+                    - Monte Carlo simulation: 10+ closed trades
+                    - Association rule mining: 15+ trades
+                    - Regression analysis: 15+ trades
+                    More trades = more accurate and reliable insights.</div>
+            </div>
+        </div>
+
+        <!-- Subscription & Payments -->
+        <div class="faq-category">
+            <div class="faq-category-title">Subscription &amp; Payments</div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">What features are included in the free plan?</div>
+                <div class="faq-answer">The free plan includes basic trade journaling, core analytics, and essential
+                    charts. Premium features like advanced AI insights, detailed reports, and Monte Carlo simulation
+                    require an active subscription.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">How do I subscribe to premium?</div>
+                <div class="faq-answer">You can subscribe through the app via Google Play Store or Apple App Store. Go
+                    to Settings or look for the premium badge on locked features.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">How do I cancel my subscription?</div>
+                <div class="faq-answer">Subscriptions can be cancelled through your Google Play Store or Apple App Store
+                    account settings. Cancel at least 24 hours before your renewal date to avoid being charged for the
+                    next period.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Can I get a refund?</div>
+                <div class="faq-answer">Refund requests are handled by Google Play Store or Apple App Store as per their
+                    respective refund policies. We do not process refunds directly. Subscription fees are non-refundable
+                    for any financial losses you incur while trading.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Will my data be deleted if my subscription expires?
+                </div>
+                <div class="faq-answer">No. Your data remains on your device regardless of subscription status. You will
+                    lose access to premium features, but your data is safe.</div>
+            </div>
+        </div>
+
+        <!-- Liability & Risk -->
+        <div class="faq-category">
+            <div class="faq-category-title">Liability &amp; Risk Disclaimer</div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Is the app creator liable for my trading losses?
+                </div>
+                <div class="faq-answer">No. The App Creator, Founder, Company, and all associated parties are NOT liable
+                    for any financial losses, trading losses, capital losses, or any other losses you may incur. Trading
+                    involves significant risk. You use this app entirely at your own risk.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Can I sue the app if I lose money in trading?</div>
+                <div class="faq-answer">No. By using this app, you agree that the Company and its Founder are fully
+                    exonerated from all liability related to your trading decisions and outcomes. The app is a
+                    journaling tool, not a trading advisor. All disputes are subject to Indian jurisdiction.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">What if the analytics show wrong information?</div>
+                <div class="faq-answer">All analytics are based on data you enter into the app. Incorrect inputs will
+                    produce incorrect outputs. We are not responsible for any decisions made based on the app's
+                    analytical outputs. Always verify important calculations independently.</div>
+            </div>
+        </div>
+
+        <!-- Technical -->
+        <div class="faq-category">
+            <div class="faq-category-title">Technical</div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Which currencies does the app support?</div>
+                <div class="faq-answer">The app primarily uses Indian Rupee (INR/Rs). It is designed for Indian markets
+                    but can be used for trading in any market by manually entering trade data.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">Does the app work offline?</div>
+                <div class="faq-answer">Yes. Since all data is stored locally and all AI computations run on-device, the
+                    core features work completely offline. Internet is only needed for fetching live market data and
+                    subscription verification.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">How do I report a bug or request a feature?</div>
+                <div class="faq-answer">You can reach out through the app's support channels or leave a review on the
+                    Google Play Store / Apple App Store with your feedback.</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Trader Insight. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        function toggleFAQ(el) {
+            el.parentElement.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>
