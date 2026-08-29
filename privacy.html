@@ -4,289 +4,343 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Trader Insight</title>
+    <title>Privacy Policy — Trader Insight</title>
     <meta name="description"
-        content="Privacy Policy for Trader Insight trade journal and analytics app. Learn how we protect your data.">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --bg: #ffffff;
-            --text: #1a1a2e;
-            --text-secondary: #555;
-            --border: #e0e0e0;
-        }
+        content="How Trader Insight handles your data: everything stays in encrypted storage on your device, Google Drive backups go to your own Drive, and no trade data is ever sent to our servers.">
+    <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Trader Insight">
+    <meta property="og:title" content="Privacy Policy — Trader Insight">
+    <meta property="og:image" content="app-icon.png">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="app-icon.png">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        .nav {
-            background: #1a1a2e;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-brand {
-            color: white;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .nav-links a.active {
-            color: white;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 2px;
-        }
-
-        .content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px 60px;
-        }
-
-        .content h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .last-updated {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-        }
-
-        .section {
-            margin-top: 28px;
-        }
-
-        .section h2 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
-
-        .section p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            white-space: pre-line;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 24px;
-            font-size: 12px;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 600px) {
-            .content h1 {
-                font-size: 22px;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-        }
-    </style>
+    <!-- The same three families the app bundles: Space Grotesk for words,
+         Inter for reading, JetBrains Mono for figures. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('ti-theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <nav class="nav">
-        <a href="index.html" class="nav-brand">Trader Insight</a>
-        <div class="nav-links">
-            <a href="terms.html">Terms</a>
-            <a href="privacy.html" class="active">Privacy</a>
-            <a href="faq.html">FAQs</a>
-            <a href="account-deletion.html">Account Deletion</a>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                Trader Insight
+            </a>
+            <div class="nav-tools">
+                <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme">☾</button>
+                <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false"
+                    aria-controls="nav-links" aria-label="Menu">☰</button>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html#whats-new">What's new</a>
+                <a href="index.html#features">Features</a>
+                <a href="faq.html">FAQs</a>
+                <a href="privacy.html" class="active" aria-current="page">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="account-deletion.html">Account Deletion</a>
+            </div>
         </div>
     </nav>
 
-    <div class="content">
-        <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: February 2026</p>
+    <main id="main" class="prose-wrap doc">
+        <header class="page-head">
+            <span class="eyebrow">Legal</span>
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last updated: August 2026</p>
+        </header>
 
-        <div class="section">
+        <div class="callout callout-info">
+            <strong>The short version.</strong> Your trades, notes, rules and analytics live in encrypted storage on
+            your phone and are never sent to us. We could not show you your own portfolio from our side if you asked
+            us to — we do not have it. Google Drive backups go straight from your device into your own Drive.
+        </div>
+
+        <nav class="toc" aria-label="Contents">
+            <h2>Contents</h2>
+            <ol>
+                <li><a href="#s1">Introduction</a></li>
+                <li><a href="#s2">Information we collect</a></li>
+                <li><a href="#s3">Local-first storage</a></li>
+                <li><a href="#s4">What we do not collect</a></li>
+                <li><a href="#s5">Third-party services</a></li>
+                <li><a href="#s6">Google Drive permissions</a></li>
+                <li><a href="#s7">Data security</a></li>
+                <li><a href="#s8">Children's privacy</a></li>
+                <li><a href="#s9">Your rights</a></li>
+                <li><a href="#s10">Compliance with Indian law</a></li>
+                <li><a href="#s11">Changes to this policy</a></li>
+                <li><a href="#s12">Contact</a></li>
+            </ol>
+        </nav>
+
+        <section class="section-block" id="s1">
             <h2>1. Introduction</h2>
-            <p>Trader Insight ("we", "us", "our") is committed to protecting your privacy. This Privacy Policy explains
-                how we collect, use, store, and protect your information when you use the Trader Insight mobile
-                application ("App").
+            <p>Trader Insight ("we", "us", "our") is committed to protecting your privacy. This policy explains how we
+                collect, use, store and protect information when you use the Trader Insight mobile application (the
+                "App").</p>
+            <p>By using the App, you consent to the practices described here.</p>
+        </section>
 
-                By using the App, you consent to the practices described in this Privacy Policy.</p>
-        </div>
+        <section class="section-block" id="s2">
+            <h2>2. Information we collect</h2>
 
-        <div class="section">
-            <h2>2. Information We Collect</h2>
-            <p>a) Data You Provide:
-                - Trade details (symbol, entry/exit prices, quantities, dates, fees)
-                - Journal/notes content
-                - Trade strategies and sentiment tags
-                - Portfolio capital settings
-                - Fee template configurations
-                - App preferences and settings
+            <h3>a) Data you provide, stored on your device</h3>
+            <ul>
+                <li>Trade details — symbol, asset type, entry and exit prices, quantities, dates, lots, lot size, NAV,
+                    units</li>
+                <li>Transaction records — individual BUY and SELL entries with prices, quantities and fees</li>
+                <li>Pre-trade and post-trade notes, in Markdown</li>
+                <li>Strategies, the strategy playbook, and exit reasons</li>
+                <li>Sentiment at entry and exit, and confidence ratings from 1 to 5</li>
+                <li>Behavioural quick tags such as #revenge, #fomo, #planned, #news, #earnings</li>
+                <li>Recorded stop-loss and target levels</li>
+                <li>Trading rules and your per-trade adherence to them</li>
+                <li>Risk limits you set for yourself — daily loss cap, portfolio-heat ceiling, consecutive-loss
+                    threshold and default risk per trade</li>
+                <li>Stop-loss revisions — each change to a stop after entry, with its date and reason</li>
+                <li>Trading books, their names, and which trades belong to which book</li>
+                <li>Portfolio and per-book capital settings, and tax rate configuration</li>
+                <li>Fee templates — brokerage, taxes and charges</li>
+                <li>MTF interest rate configuration, default and slab-wise</li>
+                <li>Currency preference</li>
+                <li>Layout preferences — dashboard widget order and visibility, and which charts and analytics cards
+                    are switched on</li>
+                <li>Image attachments, such as screenshots of a setup</li>
+                <li>Appearance settings — theme, schedule, accent colour, profit and loss colours</li>
+                <li>Notification preferences, including holding-period and risk-limit alerts, and the times at
+                    which reminders are scheduled on this device</li>
+                <li>Dashboard preferences, including whether amounts are currently hidden</li>
+                <li>Unfinished trade drafts, and CSV column-mapping preferences remembered between imports</li>
+            </ul>
 
-                b) Data Automatically Collected:
-                - App usage analytics (crash reports, performance metrics)
-                - Device information (OS version, device model) for compatibility
-                - Subscription status and payment verification data</p>
-        </div>
+            <h3>b) Data stored in your Google Drive (optional)</h3>
+            <ul>
+                <li>If you enable Google Drive backup, a copy of your data is written to a "TraderInsight" folder in
+                    <strong>your own</strong> Google Drive account.</li>
+                <li>A backup contains your journal as data together with the trade screenshots it refers to, so a
+                    restore brings the images back with the trades.</li>
+                <li>The transfer happens directly between your device and your Drive.</li>
+                <li>We have no access to those files. See <a href="#s6">section 6</a> for exactly what permission the
+                    App asks for.</li>
+            </ul>
 
-        <div class="section">
-            <h2>3. Data Storage - Local First</h2>
-            <p>YOUR DATA STAYS ON YOUR DEVICE.
+            <h3>c) Data collected automatically</h3>
+            <ul>
+                <li>Crash reports and basic performance metrics, via Firebase Crashlytics</li>
+                <li>Device information — OS version and device model — for compatibility</li>
+                <li>Subscription status and payment verification data</li>
+                <li>Onboarding completion status</li>
+                <li>Flags recording <em>that</em> PIN or biometric lock is enabled — never the PIN itself, and never
+                    any biometric data</li>
+            </ul>
+        </section>
 
-                a) All your trade data, journal entries, analytics, and personal settings are stored locally on your
-                device using encrypted local storage (Hive database).
+        <section class="section-block" id="s3">
+            <h2>3. Local-first storage</h2>
+            <p><strong>Your data stays on your device.</strong></p>
+            <ul>
+                <li>All trade data, journal entries, analytics, trading rules, discipline scores, books and personal
+                    settings are stored locally in encrypted storage.</li>
+                <li>We do not upload, transmit or store your trading data on any cloud server, remote database or
+                    third-party storage.</li>
+                <li>Your trade history, P&amp;L, insights, sentiment data, rule adherence and transaction records
+                    remain exclusively on your device.</li>
+                <li>Google Drive backup is optional and writes into your own Drive account. We facilitate it; we do
+                    not receive a copy.</li>
+            </ul>
+            <div class="callout">
+                <strong>This cuts both ways.</strong> Because we hold nothing, we can recover nothing. Uninstalling the
+                App, clearing its data or resetting the phone deletes your journal permanently. Keep a Google Drive
+                backup, or export to a file from Settings, before any of those.
+            </div>
+        </section>
 
-                b) We do NOT upload, transmit, or store your personal trading data on any cloud servers, remote
-                databases, or third-party storage.
+        <section class="section-block" id="s4">
+            <h2>4. What we do not collect</h2>
+            <p>We do not collect, access or store:</p>
+            <ul>
+                <li>Your real name, address or government ID</li>
+                <li>Your Demat or trading account number, or any broker credentials</li>
+                <li>Your bank account details</li>
+                <li>Your PAN or Aadhaar number</li>
+                <li>Your actual holdings or real-time positions — the App has no market or broker connection at all
+                </li>
+                <li>Your contacts, SMS, call logs or location</li>
+                <li>Your PIN — only a hash of it is kept, on the device</li>
+                <li>Your biometric data — the operating system handles that and never shares it with the App</li>
+                <li>Anything in your Google Drive other than the backup files the App itself created</li>
+            </ul>
+        </section>
 
-                c) Your trade history, P&amp;L records, AI insights, and all analytical data remain exclusively on your
-                device.
+        <section class="section-block" id="s5">
+            <h2>5. Third-party services</h2>
+            <ul>
+                <li><strong>Google Play</strong> — subscription management and payment processing. Their privacy
+                    policy applies to the transaction.</li>
+                <li><strong>Firebase Crashlytics / Analytics</strong> — anonymous crash reports and performance
+                    metrics. No trading data is included.</li>
+                <li><strong>Google Drive API</strong> — optional backup and restore. See <a href="#s6">section 6</a>.
+                </li>
+                <li><strong>Google Sign-In</strong> — optional authentication. We receive your email address and
+                    display name, and nothing else.</li>
+                <li><strong>RevenueCat</strong> — subscription status. Only an anonymous identifier is shared; no
+                    trading data.</li>
+            </ul>
+            <p>We do not sell, rent or share your personal data with any third party for marketing, advertising or any
+                other commercial purpose.</p>
+        </section>
 
-                d) If you uninstall the App or clear app data, your locally stored data will be permanently deleted. We
-                cannot recover this data. We recommend regular backups using the Export feature.</p>
-        </div>
+        <section class="section-block" id="s6">
+            <h2>6. Google Drive permissions</h2>
+            <p>When you connect Google Drive, the App requests a single scope: <strong>drive.file</strong>. That grants
+                permission to read and write <em>only the files the App itself creates</em>. It does not grant the
+                ability to see, list, open or modify anything else in your Drive — not your documents, not your photos,
+                not files another app put there.</p>
+            <p>Signing in and granting Drive access are two separate consents. Signing in for authentication does not
+                give the App Drive permission; you are asked for that only at the point where you actually open backup,
+                and you can decline and keep using the rest of the App.</p>
+            <p>You can revoke the permission at any time from your <a href="https://myaccount.google.com/permissions"
+                    rel="noopener">Google account permissions page</a>. Existing backup files stay in your Drive until
+                you delete them yourself.</p>
+        </section>
 
-        <div class="section">
-            <h2>4. Data We Do NOT Collect</h2>
-            <p>We do NOT collect, access, or store:
+        <section class="section-block" id="s7">
+            <h2>7. Data security</h2>
+            <ul>
+                <li>Local data is stored in encrypted form.</li>
+                <li>Optional PIN and biometric (fingerprint or face) locking, with a configurable auto-lock delay.</li>
+                <li>We follow standard secure development practices.</li>
+            </ul>
+            <p>No method of electronic storage is completely secure, and we cannot guarantee absolute security. The
+                strongest protection here is structural rather than promised: there is no central store of user trades
+                to breach in the first place.</p>
+        </section>
 
-                - Your real name, address, or government ID
-                - Your Demat account number or trading account credentials
-                - Your brokerage login information
-                - Your bank account details
-                - Your PAN card or Aadhaar number
-                - Your actual portfolio holdings or real-time positions
-                - Your contacts, SMS, call logs, or location data</p>
-        </div>
+        <section class="section-block" id="s8">
+            <h2>8. Children's privacy</h2>
+            <p>The App is not intended for anyone under 18, and we do not knowingly collect information from children.
+                If you are a parent or guardian and believe your child has provided information through the App, please
+                contact us and we will remove it.</p>
+        </section>
 
-        <div class="section">
-            <h2>5. Third-Party Services</h2>
-            <p>The App may integrate with the following third-party services:
+        <section class="section-block" id="s9">
+            <h2>9. Your rights</h2>
+            <p>Under the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023 (DPDPA),
+                you have:</p>
+            <ul>
+                <li><strong>Right to access</strong> — every piece of your data is visible inside the App at any time.
+                </li>
+                <li><strong>Right to correction</strong> — edit or update anything directly.</li>
+                <li><strong>Right to erasure</strong> — delete individual trades, or clear everything from Settings →
+                    Data Management. See the <a href="account-deletion.html">Account Deletion</a> page for
+                    account-level removal.</li>
+                <li><strong>Right to portability</strong> — export everything to a file, or specific trades to CSV,
+                    whenever you like.</li>
+            </ul>
+            <p>Because the data sits on your device, these are not requests you have to make of us — they are buttons
+                in the App.</p>
+        </section>
 
-                a) Google Play Store / Apple App Store: For subscription management and payment processing. Their
-                respective privacy policies apply.
-
-                b) Firebase Analytics / Crashlytics: For anonymous crash reporting and basic app performance analytics.
-                No personal trading data is shared.
-
-                c) Market Data APIs: For fetching publicly available stock prices and market indices. No personal data
-                is sent with these requests.
-
-                We do NOT sell, rent, or share your personal data with any third party for marketing, advertising, or
-                any other commercial purpose.</p>
-        </div>
-
-        <div class="section">
-            <h2>6. Data Security</h2>
-            <p>a) All local data is stored in an encrypted format.
-
-                b) The App provides optional PIN and biometric (fingerprint/face) authentication for additional
-                security.
-
-                c) We implement industry-standard security practices in our development process.
-
-                d) Despite our best efforts, no method of electronic storage is 100% secure. We cannot guarantee
-                absolute security of your data.</p>
-        </div>
-
-        <div class="section">
-            <h2>7. Children's Privacy</h2>
-            <p>The App is not intended for individuals under 18 years of age. We do not knowingly collect information
-                from children under 18. If you are a parent or guardian and believe your child has provided information
-                through the App, please contact us.</p>
-        </div>
-
-        <div class="section">
-            <h2>8. Your Rights</h2>
-            <p>Under the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023 (DPDPA) of
-                India, you have the following rights:
-
-                a) Right to Access: You can view all your data within the App at any time.
-
-                b) Right to Correction: You can edit or update your data directly in the App.
-
-                c) Right to Erasure: You can delete individual trades or clear all data through Settings.
-
-                d) Right to Data Portability: You can export all your data using the Export feature.
-
-                Since all data is stored locally on your device, you have full control over your data at all times.</p>
-        </div>
-
-        <div class="section">
-            <h2>9. Compliance with Indian Laws</h2>
-            <p>This Privacy Policy complies with:
-
-                - Information Technology Act, 2000
-                - IT (Reasonable Security Practices and Procedures) Rules, 2011
-                - Digital Personal Data Protection Act, 2023 (DPDPA)
-                - Other applicable Indian data protection regulations
-
-                For users outside India, we also endeavor to comply with the data protection laws applicable in your
+        <section class="section-block" id="s10">
+            <h2>10. Compliance with Indian law</h2>
+            <ul>
+                <li>Information Technology Act, 2000</li>
+                <li>IT (Reasonable Security Practices and Procedures) Rules, 2011</li>
+                <li>Digital Personal Data Protection Act, 2023</li>
+                <li>Other applicable Indian data protection regulations</li>
+            </ul>
+            <p>For users outside India, we also endeavour to comply with the data protection laws applicable in your
                 jurisdiction.</p>
-        </div>
+        </section>
 
-        <div class="section">
-            <h2>10. Changes to This Policy</h2>
-            <p>We may update this Privacy Policy from time to time. Any changes will be reflected in the App with an
-                updated "Last Updated" date. Continued use of the App after changes constitutes acceptance of the
-                updated policy.</p>
-        </div>
+        <section class="section-block" id="s11">
+            <h2>11. Changes to this policy</h2>
+            <p>We may update this policy from time to time. Changes are reflected here and in the App with an updated
+                date at the top. Continued use after a change constitutes acceptance of the updated policy.</p>
+        </section>
 
-        <div class="section">
-            <h2>11. Contact Us</h2>
-            <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your data, please
-                contact us through the App's support channels.
+        <section class="section-block" id="s12">
+            <h2>12. Contact</h2>
+            <p>For any question, concern or request about this policy or your data, write to
+                <a href="mailto:praveen.dev.mys@gmail.com" class="email-link">praveen.dev.mys@gmail.com</a>. It is the
+                single support address for the app, and it reaches the person who builds it.</p>
+            <p>Most requests about your own data do not need us at all — access, correction, erasure and export are
+                buttons inside the app, as <a href="#s9">section 9</a> describes.</p>
+        </section>
+    </main>
 
-                Grievance Officer (as per IT Act, 2000):
-                You may reach our Grievance Officer through the support section of the App.</p>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-brand">
+                    <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                    Trader Insight
+                </a>
+                <p>A trade journal that keeps your trades on your own device and tells you the truth about your
+                    habits.</p>
+                <a class="btn btn-play btn-sm"
+                    href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                    rel="noopener">
+                    <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                        <path fill="#00D2FF" d="M47 20c-9 6-15 17-15 32v408c0 15 6 26 15 32l231-236z" />
+                        <path fill="#FFCE00" d="M362 176l-84-48-58 60 58 60 84-48c19-11 19-13 0-24z" />
+                        <path fill="#00E676" d="M47 20c7-4 17-4 28 2l287 154-84 48-231-204z" />
+                        <path fill="#FF3D00" d="M47 492c7 4 17 4 28-2l287-154-84-48-231 204z" />
+                    </svg>
+                    <span class="play-lines">
+                        <span class="play-small">Get it on</span>
+                        <span class="play-big">Google Play</span>
+                    </span>
+                </a>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="index.html#whats-new">What's new</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a
+                            href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                            rel="noopener">Google Play</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                    <li><a href="account-deletion.html">Account Deletion</a></li>
+                    <li><a href="mailto:praveen.dev.mys@gmail.com">Contact support</a></li>
+                </ul>
+            </div>
         </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Trader Insight. All rights reserved.</span>
+            <span>Not a financial advisory service. Trading involves risk.</span>
+        </div>
+    </footer>
 
-        <div class="footer">
-            &copy; 2026 Trader Insight. All rights reserved.
-        </div>
-    </div>
+    <button class="to-top" data-to-top type="button" aria-label="Back to top">↑</button>
+    <script src="site.js" defer></script>
 </body>
 
 </html>

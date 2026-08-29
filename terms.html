@@ -4,311 +4,346 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms &amp; Conditions - Trader Insight</title>
-    <meta name="description" content="Terms and Conditions for Trader Insight trade journal and analytics app.">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --bg: #ffffff;
-            --text: #1a1a2e;
-            --text-secondary: #555;
-            --border: #e0e0e0;
-        }
+    <title>Terms &amp; Conditions — Trader Insight</title>
+    <meta name="description"
+        content="Terms and conditions for the Trader Insight trade journal app: what it is, what it is not, limitation of liability, subscriptions, user responsibilities and governing law.">
+    <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Trader Insight">
+    <meta property="og:title" content="Terms &amp; Conditions — Trader Insight">
+    <meta property="og:image" content="app-icon.png">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="app-icon.png">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        .nav {
-            background: #1a1a2e;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-brand {
-            color: white;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .nav-links a.active {
-            color: white;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 2px;
-        }
-
-        .content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px 60px;
-        }
-
-        .content h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .last-updated {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-        }
-
-        .section {
-            margin-top: 28px;
-        }
-
-        .section h2 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
-
-        .section p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            white-space: pre-line;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 24px;
-            font-size: 12px;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 600px) {
-            .content h1 {
-                font-size: 22px;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-        }
-    </style>
+    <!-- The same three families the app bundles: Space Grotesk for words,
+         Inter for reading, JetBrains Mono for figures. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('ti-theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <nav class="nav">
-        <a href="index.html" class="nav-brand">Trader Insight</a>
-        <div class="nav-links">
-            <a href="terms.html" class="active">Terms</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="faq.html">FAQs</a>
-            <a href="account-deletion.html">Account Deletion</a>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                Trader Insight
+            </a>
+            <div class="nav-tools">
+                <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme">☾</button>
+                <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false"
+                    aria-controls="nav-links" aria-label="Menu">☰</button>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html#whats-new">What's new</a>
+                <a href="index.html#features">Features</a>
+                <a href="faq.html">FAQs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html" class="active" aria-current="page">Terms</a>
+                <a href="account-deletion.html">Account Deletion</a>
+            </div>
         </div>
     </nav>
 
-    <div class="content">
-        <h1>Terms &amp; Conditions</h1>
-        <p class="last-updated">Last updated: February 2026</p>
+    <main id="main" class="prose-wrap doc">
+        <header class="page-head">
+            <span class="eyebrow">Legal</span>
+            <h1>Terms &amp; Conditions</h1>
+            <p class="last-updated">Last updated: August 2026</p>
+        </header>
 
-        <div class="section">
-            <h2>1. Acceptance of Terms</h2>
-            <p>By downloading, installing, or using the Trader Insight mobile application ("App"), you agree to be bound
-                by these Terms & Conditions ("Terms"). If you do not agree to these Terms, you must not use the App.
-                These Terms constitute a legally binding agreement between you ("User") and Trader Insight ("we", "us",
-                "our", "Company", "App Creator", "Founder").</p>
+        <div class="callout">
+            <strong>Read sections 3, 4 and 6 if you read nothing else.</strong> Trader Insight is a record-keeping
+            and analysis tool. It does not give financial advice, it cannot place trades, and it accepts no liability
+            for the outcome of decisions you make. Subscription payments are final and non-refundable.
         </div>
 
-        <div class="section">
+        <nav class="toc" aria-label="Contents">
+            <h2>Contents</h2>
+            <ol>
+                <li><a href="#s1">Acceptance of terms</a></li>
+                <li><a href="#s2">Nature of the App</a></li>
+                <li><a href="#s3">No financial advice</a></li>
+                <li><a href="#s4">Limitation of liability</a></li>
+                <li><a href="#s5">Indemnification</a></li>
+                <li><a href="#s6">Subscription &amp; payments</a></li>
+                <li><a href="#s7">User responsibilities</a></li>
+                <li><a href="#s8">Intellectual property</a></li>
+                <li><a href="#s9">Data storage &amp; security</a></li>
+                <li><a href="#s10">Governing law &amp; jurisdiction</a></li>
+                <li><a href="#s11">Modifications</a></li>
+                <li><a href="#s12">Contact</a></li>
+            </ol>
+        </nav>
+
+        <section class="section-block" id="s1">
+            <h2>1. Acceptance of terms</h2>
+            <p>By downloading, installing or using the Trader Insight mobile application (the "App"), you agree to be
+                bound by these Terms &amp; Conditions ("Terms"). If you do not agree, you must not use the App.</p>
+            <p>These Terms are a legally binding agreement between you (the "User") and Trader Insight ("we", "us",
+                "our", the "Company", the "App Creator", the "Founder").</p>
+        </section>
+
+        <section class="section-block" id="s2">
             <h2>2. Nature of the App</h2>
-            <p>Trader Insight is a personal trade journaling and analytics tool designed to help users track, analyze,
-                and review their trading activities. The App provides statistical insights, AI-powered analysis,
-                performance metrics, and data visualization features.
+            <p>Trader Insight is a personal trade journalling and analytics tool. It provides:</p>
+            <ul>
+                <li>Trade journalling for stocks, ETFs, futures, options and mutual funds, with MTF (margin trade
+                    funding) available as a mode on any position</li>
+                <li>Transaction-level tracking, with multiple buys and sells inside a single position</li>
+                <li>36 interactive charts and 23 analytics panels</li>
+                <li>Statistical insights computed on the device — pattern recognition, Bayesian probability, Monte
+                    Carlo simulation, association rule mining and regression analysis</li>
+                <li>Trading rules and discipline tracking, with per-trade adherence scoring and tilt detection</li>
+                <li>Self-set risk limits — daily loss cap, portfolio-heat ceiling and consecutive-loss threshold —
+                    surfaced as warnings at trade entry and as optional reminders, never as a block on any action</li>
+                <li>Stop-loss revision history, preserving the stop recorded at entry</li>
+                <li>A rule simulator that replays closed trades under alternative rules</li>
+                <li>A strategy playbook, recorded stop-loss and target levels, and exit reason tracking</li>
+                <li>Trading books, for keeping separate pots of capital separate</li>
+                <li>Expected value, risk/reward, position sizing, correlation and MTF interest calculators</li>
+                <li>Cost analysis presenting brokerage, MTF interest and tax as deductions from gross profit</li>
+                <li>PDF trade insight reports for a week, month, year to date, financial year or a filtered
+                    selection of trades, and tax reports with LTCG/STCG classification and FIFO lot matching</li>
+                <li>Advanced filtering, bulk operations, and CSV/JSON import and export with column matching</li>
+                <li>Google Drive backup and restore, manual or automatic</li>
+                <li>Multi-currency display — INR, USD, EUR, GBP, JPY, KRW, THB</li>
+                <li>A customisable dashboard, selectable charts and analytics, theme scheduling, accent and
+                    profit/loss colour choices</li>
+                <li>PIN lock and biometric authentication</li>
+                <li>An onboarding tour, in-place explanations for every statistical metric, and release notes
+                    describing what changed in each version</li>
+                <li>Accessibility provisions including spoken chart summaries and a colourblind-safe profit/loss
+                    palette</li>
+            </ul>
 
-                THE APP IS NOT A FINANCIAL ADVISORY SERVICE. Nothing in this App constitutes financial advice,
-                investment advice, trading advice, or any other form of professional advice. All information provided by
-                the App, including but not limited to AI Insights, Monte Carlo simulations, statistical analyses,
-                win/loss probabilities, performance trends, association rules, regression analyses, and any other
-                analytical output, is for informational and educational purposes only.</p>
-        </div>
+            <p><strong>The App is not a financial advisory service.</strong> Nothing in it constitutes financial,
+                investment, trading, tax or any other professional advice. Every output — insights, Monte Carlo
+                projections, statistical analyses, win/loss probabilities, performance trends, association rules,
+                regression results, discipline scores, tilt warnings, simulator results, trade quality diagnostics and
+                anything else — is for informational and educational purposes only.</p>
 
-        <div class="section">
-            <h2>3. No Financial Advice Disclaimer</h2>
-            <p>IMPORTANT: Please read this section carefully.
+            <p>The App has no connection to any broker, exchange, Demat account or trading platform. It cannot place,
+                modify or cancel an order, and it does not receive live market prices.</p>
+        </section>
 
-                a) The App does NOT provide financial advice, investment recommendations, or trading signals.
+        <section class="section-block" id="s3">
+            <h2>3. No financial advice</h2>
+            <p><strong>Please read this section carefully.</strong></p>
+            <ul>
+                <li>The App does not provide financial advice, investment recommendations or trading signals.</li>
+                <li>All insights, analytics, projections and statistical outputs are derived solely from your own
+                    historical data and from statistical models applied to it. They are <strong>not</strong> predictions
+                    of future performance and must not be relied upon in making financial decisions.</li>
+                <li>Past performance, whether actual or simulated, does not guarantee or indicate future results. The
+                    rule simulator in particular describes what your recorded data implies about a hypothetical past —
+                    not what any rule will do next.</li>
+                <li>Always do your own research before any trading or investment decision.</li>
+                <li>We strongly recommend consulting a SEBI-registered investment advisor or an equivalently qualified
+                    professional in your jurisdiction.</li>
+                <li>Trading in securities, derivatives and other financial instruments carries a substantial risk of
+                    loss and is not suitable for every investor. Consider carefully whether it is appropriate for your
+                    financial condition and risk appetite.</li>
+            </ul>
+        </section>
 
-                b) All insights, analytics, projections, and statistical outputs generated by the App (including but not
-                limited to Monte Carlo simulations, Bayesian probability estimates, performance trend analyses, symbol
-                correlation data, and regression results) are based solely on the user's own historical data and
-                statistical models. These outputs are NOT predictions of future performance and should NOT be relied
-                upon for making financial decisions.
+        <section class="section-block" id="s4">
+            <h2>4. Limitation of liability</h2>
+            <p>To the maximum extent permitted by applicable law:</p>
+            <ul>
+                <li>The App Creator, Founder, Company, its directors, officers, employees, affiliates, agents,
+                    contractors and licensors (together, the "Indemnified Parties") shall not be liable for any loss,
+                    damage or expense of any kind — direct, indirect, incidental, consequential, special, punitive or
+                    exemplary — arising from or in connection with use of the App.</li>
+                <li>The Indemnified Parties are fully exonerated from liability relating to:
+                    <ul>
+                        <li>Financial losses from trading or investment decisions</li>
+                        <li>Losses arising from reliance on any information, insight or analysis in the App</li>
+                        <li>Losses caused by incorrect data entered by the user</li>
+                        <li>Technical errors, defects or interruptions in the App</li>
+                        <li>Any decision made on the basis of the App's analytical output</li>
+                    </ul>
+                </li>
+                <li>You acknowledge that you use the App entirely at your own risk.</li>
+                <li>In no circumstances shall the Company's total liability to you exceed the amount you paid for the
+                    App or subscription in the twelve months preceding the claim.</li>
+            </ul>
+        </section>
 
-                c) Past performance, whether actual or simulated, does NOT guarantee or indicate future results.
-
-                d) Always DO YOUR OWN RESEARCH (DYOR) before making any trading or investment decision.
-
-                e) We strongly recommend consulting a SEBI-registered investment advisor or qualified financial
-                professional before making any investment or trading decisions.
-
-                f) Trading in securities, derivatives, and other financial instruments involves substantial risk of loss
-                and is not suitable for every investor. You should carefully consider whether trading is appropriate for
-                you in light of your financial condition and risk appetite.</p>
-        </div>
-
-        <div class="section">
-            <h2>4. Limitation of Liability</h2>
-            <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:
-
-                a) The App Creator, Founder, Company, its directors, officers, employees, affiliates, agents,
-                contractors, and licensors (collectively "Indemnified Parties") shall NOT be held liable, responsible,
-                or accountable for any losses, damages, or expenses of any kind (including but not limited to direct,
-                indirect, incidental, consequential, special, punitive, or exemplary damages) arising from or in
-                connection with the use of this App.
-
-                b) The Indemnified Parties are fully exonerated from any and all liability related to:
-                - Financial losses incurred from trading or investment decisions
-                - Losses arising from reliance on any information, insight, or analysis provided by the App
-                - Losses due to incorrect data entry by the user
-                - Technical errors, bugs, or interruptions in the App
-                - Any decision made based on the App's analytical outputs
-
-                c) You acknowledge and agree that you use this App entirely at your own risk. The Company and its
-                Founder are NOT liable for any kind of financial losses, trading losses, capital losses, opportunity
-                losses, or any other losses that you may suffer from using this App.
-
-                d) Under no circumstances shall the Company's total liability to you exceed the amount you paid for the
-                App or subscription in the 12 months preceding the claim.</p>
-        </div>
-
-        <div class="section">
+        <section class="section-block" id="s5">
             <h2>5. Indemnification</h2>
-            <p>You agree to indemnify, defend, and hold harmless the Indemnified Parties from and against any and all
-                claims, demands, actions, losses, damages, costs, and expenses (including reasonable legal fees) arising
-                from:
+            <p>You agree to indemnify, defend and hold harmless the Indemnified Parties from any claim, demand, action,
+                loss, damage, cost or expense (including reasonable legal fees) arising from:</p>
+            <ul>
+                <li>Your use or misuse of the App</li>
+                <li>Any trading or investment decision you make</li>
+                <li>Your breach of these Terms</li>
+                <li>Your breach of any applicable law or regulation</li>
+                <li>Any claim that your use of the App caused damage to a third party</li>
+            </ul>
+        </section>
 
-                a) Your use or misuse of the App
-                b) Any trading or investment decisions you make
-                c) Your violation of these Terms
-                d) Your violation of any applicable law or regulation
-                e) Any claim that your use of the App caused damage to a third party</p>
-        </div>
+        <section class="section-block" id="s6">
+            <h2>6. Subscription &amp; payments</h2>
+            <ul>
+                <li>The App has a free tier and a premium subscription. Premium features require an active paid
+                    subscription.</li>
+                <li>Payments are processed through the Google Play Store and are subject to its payment terms.</li>
+                <li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current
+                    billing period. Manage and cancel from your Google Play account.</li>
+                <li><strong>All subscription payments are final and non-refundable.</strong> We do not offer, process
+                    or entertain refunds — including for an unused portion of a billing period, for a change of mind,
+                    for features you did not use, or against any financial loss incurred while using the App.</li>
+                <li>Cancelling ends future renewals. It does not refund the billing period already paid for, and
+                    access continues until that period expires.</li>
+                <li>The App has a free tier that is not time-limited, so its core journaling and analytics can be
+                    evaluated before any payment is made. You are asked to do so before subscribing.</li>
+                <li>Any statutory right you may hold against Google Play as the seller of record is a matter between
+                    you and Google, determined under Google's own policy. We are not a party to it and exercise no
+                    control over its outcome.</li>
+                <li>We may change subscription pricing with reasonable notice. A price change does not affect an
+                    active subscription period.</li>
+                <li>Your journal data is unaffected by subscription status. If a subscription lapses you lose access to
+                    premium features, not to your trades.</li>
+            </ul>
+        </section>
 
-        <div class="section">
-            <h2>6. Subscription &amp; Payments</h2>
-            <p>a) The App offers both free and premium subscription plans. Premium features are accessible only through
-                active paid subscriptions.
+        <section class="section-block" id="s7">
+            <h2>7. User responsibilities</h2>
+            <ul>
+                <li>You are solely responsible for the accuracy of the data you enter. Every figure the App reports is
+                    derived from it, so an incorrect input produces an incorrect analysis.</li>
+                <li>You are responsible for keeping your account and PIN confidential.</li>
+                <li>You must be at least 18 years old.</li>
+                <li>You must comply with all applicable law and regulation when trading, including SEBI regulations,
+                    the Income Tax Act and FEMA where they apply to you.</li>
+                <li>You must maintain your own backups. See section 9.</li>
+                <li>You acknowledge that you understand the risks of trading and investing in financial markets.</li>
+            </ul>
+        </section>
 
-                b) Subscription payments are processed through Google Play Store and/or Apple App Store. All payments
-                are subject to the respective store's payment terms and conditions.
+        <section class="section-block" id="s8">
+            <h2>8. Intellectual property</h2>
+            <p>All content, features and functionality of the App — text, graphics, logos, icons, algorithms, analytics
+                engines and software — are owned by the Company and protected by Indian and international copyright,
+                trademark and intellectual property law.</p>
+            <p>The trade data you enter is yours. Nothing in these Terms gives us any claim over it, and the App
+                provides export tools so you can take it elsewhere at any time.</p>
+        </section>
 
-                c) Subscriptions auto-renew unless cancelled at least 24 hours before the end of the current billing
-                period. You can manage and cancel your subscription through the respective app store.
+        <section class="section-block" id="s9">
+            <h2>9. Data storage &amp; security</h2>
+            <ul>
+                <li>Your trade data is stored locally on your device in encrypted storage. We do not store your trading
+                    data on our servers. See the <a href="privacy.html">Privacy Policy</a> for the detail.</li>
+                <li>Google Drive backup is optional and writes into your own Drive, in a "TraderInsight" folder. We
+                    have no access to those files.</li>
+                <li>We are not responsible for data loss caused by device malfunction, uninstallation, clearing app
+                    data, or any other cause. Because we hold no copy, we cannot restore anything for you.</li>
+                <li>You are advised to back up regularly, via Google Drive backup, a full export from Settings → Data
+                    Management, or CSV export for specific trades.</li>
+                <li>Optional PIN and biometric locking is provided as additional protection.</li>
+                <li>The App catches unhandled errors rather than closing, and continues to function without a network
+                    connection.</li>
+            </ul>
+        </section>
 
-                d) Refund requests are subject to the refund policies of Google Play Store or Apple App Store. We do not
-                process refunds directly.
+        <section class="section-block" id="s10">
+            <h2>10. Governing law &amp; jurisdiction</h2>
+            <ul>
+                <li>These Terms are governed by and construed in accordance with the laws of the Republic of India.
+                </li>
+                <li>Any dispute arising from these Terms or from use of the App is subject to the exclusive
+                    jurisdiction of the courts of India.</li>
+                <li>For users outside India, these Terms remain governed by Indian law and Indian courts retain
+                    exclusive jurisdiction.</li>
+            </ul>
+        </section>
 
-                e) We reserve the right to change subscription pricing with reasonable notice. Price changes will not
-                affect active subscription periods.
-
-                f) Subscription fees are non-refundable for any financial losses you incur while using the App.</p>
-        </div>
-
-        <div class="section">
-            <h2>7. User Responsibilities</h2>
-            <p>a) You are solely responsible for the accuracy of data you enter into the App.
-
-                b) You are responsible for maintaining the confidentiality of your account and PIN.
-
-                c) You must be at least 18 years of age to use this App.
-
-                d) You must comply with all applicable laws and regulations, including SEBI regulations, Income Tax Act,
-                FEMA, and other relevant Indian laws when trading in securities.
-
-                e) You acknowledge that you understand the risks associated with trading and investing in financial
-                markets.</p>
-        </div>
-
-        <div class="section">
-            <h2>8. Intellectual Property</h2>
-            <p>All content, features, and functionality of the App (including but not limited to text, graphics, logos,
-                icons, algorithms, analytics engines, and software) are owned by the Company and are protected by Indian
-                and international copyright, trademark, and intellectual property laws.</p>
-        </div>
-
-        <div class="section">
-            <h2>9. Data Storage &amp; Security</h2>
-            <p>a) All your trade data is stored locally on your device. We do not store your personal trading data on
-                our servers.
-
-                b) We are not responsible for data loss due to device malfunction, app uninstallation, or any other
-                reason. Users are advised to regularly export/backup their data.
-
-                c) The App provides optional security features (PIN, biometric lock) for additional protection.</p>
-        </div>
-
-        <div class="section">
-            <h2>10. Governing Law &amp; Jurisdiction</h2>
-            <p>a) These Terms shall be governed by and construed in accordance with the laws of the Republic of India.
-
-                b) Any disputes arising from these Terms or use of the App shall be subject to the exclusive
-                jurisdiction of the courts in India.
-
-                c) For users outside India, these Terms shall still be governed by Indian law, and Indian courts shall
-                have exclusive jurisdiction.</p>
-        </div>
-
-        <div class="section">
+        <section class="section-block" id="s11">
             <h2>11. Modifications</h2>
-            <p>We reserve the right to modify these Terms at any time. Continued use of the App after changes
-                constitutes acceptance of the modified Terms. We will make reasonable efforts to notify users of
-                significant changes through the App.</p>
-        </div>
+            <p>We may modify these Terms at any time. Continued use of the App after a change constitutes acceptance of
+                the modified Terms. We will make reasonable efforts to notify users of significant changes through the
+                App.</p>
+        </section>
 
-        <div class="section">
+        <section class="section-block" id="s12">
             <h2>12. Contact</h2>
-            <p>For any questions or concerns about these Terms, please contact us through the App's support channels.
-            </p>
-        </div>
+            <p>For any question about these Terms, write to
+                <a href="mailto:praveen.dev.mys@gmail.com" class="email-link">praveen.dev.mys@gmail.com</a>. It is the
+                single support address for the App.</p>
+        </section>
+    </main>
 
-        <div class="footer">
-            &copy; 2026 Trader Insight. All rights reserved.
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-brand">
+                    <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                    Trader Insight
+                </a>
+                <p>A trade journal that keeps your trades on your own device and tells you the truth about your
+                    habits.</p>
+                <a class="btn btn-play btn-sm"
+                    href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                    rel="noopener">
+                    <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                        <path fill="#00D2FF" d="M47 20c-9 6-15 17-15 32v408c0 15 6 26 15 32l231-236z" />
+                        <path fill="#FFCE00" d="M362 176l-84-48-58 60 58 60 84-48c19-11 19-13 0-24z" />
+                        <path fill="#00E676" d="M47 20c7-4 17-4 28 2l287 154-84 48-231-204z" />
+                        <path fill="#FF3D00" d="M47 492c7 4 17 4 28-2l287-154-84-48-231 204z" />
+                    </svg>
+                    <span class="play-lines">
+                        <span class="play-small">Get it on</span>
+                        <span class="play-big">Google Play</span>
+                    </span>
+                </a>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="index.html#whats-new">What's new</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a
+                            href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                            rel="noopener">Google Play</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                    <li><a href="account-deletion.html">Account Deletion</a></li>
+                    <li><a href="mailto:praveen.dev.mys@gmail.com">Contact support</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Trader Insight. All rights reserved.</span>
+            <span>Not a financial advisory service. Trading involves risk.</span>
+        </div>
+    </footer>
+
+    <button class="to-top" data-to-top type="button" aria-label="Back to top">↑</button>
+    <script src="site.js" defer></script>
 </body>
 
 </html>

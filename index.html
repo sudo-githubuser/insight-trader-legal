@@ -4,272 +4,711 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trader Insight - Trade Journal &amp; Analytics</title>
+    <title>Trader Insight — Trade Journal &amp; Analytics for Android</title>
     <meta name="description"
-        content="Trader Insight - Personal trade journaling and analytics app with AI-powered insights, Monte Carlo simulations, and detailed performance tracking.">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --bg: #ffffff;
-            --text: #1a1a2e;
-            --text-secondary: #555;
-            --border: #e0e0e0;
-            --card-bg: #f9fafb;
-        }
+        content="Trader Insight is an on-device trade journal for stocks, F&amp;O, mutual funds and MTF. 36 charts, 23 analytics panels, risk guardrails, a rule simulator, trading books, discipline tracking, LTCG/STCG tax reports and Google Drive backup. Your trades never touch our servers.">
+    <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Trader Insight">
+    <meta property="og:title" content="Trader Insight — Trade Journal &amp; Analytics">
+    <meta property="og:image" content="app-icon.png">
+    <meta property="og:description"
+        content="Journal every trade, see what your habits actually cost you, and keep all of it on your own device.">
+    <meta name="twitter:card" content="summary">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="app-icon.png">
 
-        .nav {
-            background: #1a1a2e;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-brand {
-            color: white;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            color: white;
-            text-align: center;
-            padding: 80px 20px;
-        }
-
-        .hero h1 {
-            font-size: 42px;
-            font-weight: 800;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            opacity: 0.8;
-            max-width: 600px;
-            margin: 0 auto 32px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(37, 99, 235, 0.2);
-            border: 1px solid rgba(37, 99, 235, 0.4);
-            color: #93b4ff;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-
-        .features {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 28px;
-            text-align: center;
-        }
-
-        .feature-icon {
-            font-size: 36px;
-            margin-bottom: 12px;
-        }
-
-        .feature-card h3 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .feature-card p {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .legal-links {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 20px 60px;
-        }
-
-        .legal-links h2 {
-            font-size: 22px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .legal-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-        }
-
-        .legal-card {
-            display: block;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-            text-decoration: none;
-            color: var(--text);
-            transition: all 0.2s;
-        }
-
-        .legal-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .legal-card h3 {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--primary);
-        }
-
-        .legal-card p {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .footer {
-            text-align: center;
-            padding: 24px;
-            font-size: 12px;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border);
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 {
-                font-size: 28px;
-            }
-
-            .hero p {
-                font-size: 15px;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-        }
-    </style>
+    <!-- The same three families the app bundles: Space Grotesk for words,
+         Inter for reading, JetBrains Mono for figures. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Applied before first paint so a dark-theme reader never gets a
+        // white flash on the way in.
+        (function () {
+            try {
+                var t = localStorage.getItem('ti-theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <nav class="nav">
-        <a href="index.html" class="nav-brand">Trader Insight</a>
-        <div class="nav-links">
-            <a href="terms.html">Terms</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="faq.html">FAQs</a>
-            <a href="account-deletion.html">Account Deletion</a>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                Trader Insight
+            </a>
+            <div class="nav-tools">
+                <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme">☾</button>
+                <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false"
+                    aria-controls="nav-links" aria-label="Menu">☰</button>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="#whats-new">What's new</a>
+                <a href="#features">Features</a>
+                <a href="faq.html">FAQs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="account-deletion.html">Account Deletion</a>
+            </div>
         </div>
     </nav>
 
-    <section class="hero">
-        <div class="hero-badge">📊 Trade Journal &amp; Analytics</div>
-        <h1>Trader Insight</h1>
-        <p>Track, analyze, and review your trading performance with AI-powered insights, advanced analytics, and
-            detailed charts — all stored privately on your device.</p>
-    </section>
-
-    <section class="features">
-        <div class="feature-card">
-            <div class="feature-icon">📈</div>
-            <h3>Trade Journaling</h3>
-            <p>Log all your trades with detailed entries — stocks, F&amp;O, mutual funds, MTF trades, and more.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🤖</div>
-            <h3>AI Insights</h3>
-            <p>Pattern recognition, Bayesian probability, Monte Carlo simulations — all running locally on your device.
+    <main id="main">
+        <section class="hero">
+            <span class="hero-badge">📊 Trade journal &amp; analytics <span class="num">v2026.8.2</span></span>
+            <h1>Find out what your<br>trading habits cost you</h1>
+            <p class="lede">
+                Log every trade, rate it against your own rules, and let 36 charts and 23 analytics
+                panels show you the patterns you keep repeating. Every calculation runs on your phone —
+                your trades never reach a server of ours.
             </p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🔒</div>
-            <h3>Privacy First</h3>
-            <p>All data stored locally on your device. We never upload your trading data to any server.</p>
-        </div>
-    </section>
+            <div class="hero-actions">
+                <a class="btn btn-play"
+                    href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                    rel="noopener">
+                    <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                        <path fill="#00D2FF" d="M47 20c-9 6-15 17-15 32v408c0 15 6 26 15 32l231-236z" />
+                        <path fill="#FFCE00" d="M362 176l-84-48-58 60 58 60 84-48c19-11 19-13 0-24z" />
+                        <path fill="#00E676" d="M47 20c7-4 17-4 28 2l287 154-84 48-231-204z" />
+                        <path fill="#FF3D00" d="M47 492c7 4 17 4 28-2l287-154-84-48-231 204z" />
+                    </svg>
+                    <span class="play-lines">
+                        <span class="play-small">Get it on</span>
+                        <span class="play-big">Google Play</span>
+                    </span>
+                </a>
+                <a class="btn btn-ghost" href="#features">See what it does</a>
+            </div>
+            <p class="hero-note">Free to start · Works offline · No broker or Demat connection required</p>
+        </section>
 
-    <section class="legal-links">
-        <h2>Legal &amp; Support</h2>
-        <div class="legal-grid">
-            <a href="terms.html" class="legal-card">
-                <h3>Terms &amp; Conditions</h3>
-                <p>Usage terms, disclaimers, liability limitations, and subscription policies.</p>
-            </a>
-            <a href="privacy.html" class="legal-card">
-                <h3>Privacy Policy</h3>
-                <p>How we handle your data, what we collect, and your rights under Indian law.</p>
-            </a>
-            <a href="faq.html" class="legal-card">
-                <h3>FAQs</h3>
-                <p>Common questions about the app, data security, subscriptions, and more.</p>
-            </a>
-            <a href="account-deletion.html" class="legal-card">
-                <h3>Account Deletion</h3>
-                <p>How to request account deletion and what happens to your data.</p>
-            </a>
-        </div>
-    </section>
+        <section class="section-tight">
+            <div class="wrap">
+                <div class="stat-grid">
+                    <div class="stat">
+                        <div class="stat-number">36</div>
+                        <div class="stat-label">Interactive charts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Analytics panels</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Servers your trades touch</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Currencies supported</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= What is new ================= -->
+        <section class="section section-alt" id="whats-new">
+            <div class="wrap">
+                <span class="eyebrow">What's new · <span class="num">v2026.8.2</span> · August 2026</span>
+                <h2 class="section-title">Books, what-if rules, and a journal that argues back</h2>
+                <p class="section-subtitle">The newest work in the app. The same list is waiting inside it, on the
+                    release-notes screen, so you can see what changed without coming back here.</p>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📐</div>
+                        <h3>The Move <span class="tag-new">New</span></h3>
+                        <p>A Charts tab of its own for what a position did while you held it. Seven charts read
+                            the high and the low each trade reached: where a stop would have survived instead of
+                            being clipped, what a fixed stop or target would have made across every trade, whether
+                            you time entries or exits better, whether you are learning to sit through a move, and
+                            how much of it you handed back. They share one prerequisite — a recorded range — so
+                            they get one tab and one empty state that says how to fill it in, rather than seven
+                            cards apologising separately. Broker CSVs with high and low columns now import them
+                            directly.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🛡️</div>
+                        <h3>Risk limits <span class="tag-new">New</span></h3>
+                        <p>Set a daily loss cap, a ceiling on how much of your capital may be at risk at once, and a
+                            losing-streak threshold. The app checks them <em>while you are entering the trade</em>,
+                            not on a chart three weeks later — and it warns rather than blocks, because a limit that
+                            stops you trading is a limit you will switch off.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📚</div>
+                        <h3>Trading Books <span class="tag-new">New</span></h3>
+                        <p>Keep long-term investing, swing trading and F&amp;O as separate pots of capital. A 40%
+                            return on the swing book reads very differently once it has been averaged against a
+                            buy-and-hold position — books stop that averaging from happening.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🧪</div>
+                        <h3>Rule Simulator <span class="tag-new">New</span></h3>
+                        <p>Replay your closed trades under rules you did not follow. Eight what-if rules — honour
+                            your written stop, cap position size, skip anything tagged #revenge — and an honest
+                            answer for each trade, including "the record cannot say".</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📓</div>
+                        <h3>Strategy Playbook <span class="tag-new">New</span></h3>
+                        <p>Write down what each setup requires before you take it, then see how that setup has
+                            actually performed across every trade you tagged with it — win rate, expectancy, and its
+                            best and worst trade side by side.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📉</div>
+                        <h3>Stop-loss revisions <span class="tag-new">New</span></h3>
+                        <p>Moving a stop is recorded rather than overwritten. The original stop stays put — it is
+                            the denominator your R-multiple is measured against — and every later change is logged
+                            with a date and a reason. What the widened stops cost you stops being a matter of
+                            memory.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🧾</div>
+                        <h3>Charges, as a deduction <span class="tag-new">New</span></h3>
+                        <p>Brokerage, MTF interest and tax are no longer three statistics beside the others. They
+                            are shown as the distance between the profit you made and the profit you keep, with a
+                            breakdown behind each one.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🧩</div>
+                        <h3>Unfinished trades <span class="tag-new">New</span></h3>
+                        <p>Closed trades missing an exit reason, a high and low, or a post-trade note are collected
+                            in one place — with what filling each one in actually switches on. Not nagging: an
+                            empty analytics card usually means a missing field, and this says which.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔀</div>
+                        <h3>Import that matches your broker <span class="tag-new">New</span></h3>
+                        <p>A CSV with unfamiliar headers is no longer refused. The app maps what it recognises,
+                            shows a sample value from your file beside every column, and remembers the mapping — so
+                            the next statement from the same broker imports without being taught again.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🙈</div>
+                        <h3>Hide amounts <span class="tag-new">New</span></h3>
+                        <p>One tap on the dashboard masks every figure on it. For opening your journal on a train,
+                            or handing someone your phone to look at a chart without handing them your P&amp;L.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔎</div>
+                        <h3>Search in Settings <span class="tag-new">New</span></h3>
+                        <p>Settings outgrew one screen. Search it by what a setting does rather than where it
+                            lives — "fingerprint" finds App Lock, "stcg" finds Tax Reports.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">↩️</div>
+                        <h3>Undo for deletes <span class="tag-new">New</span></h3>
+                        <p>Deleting a trade, a transaction or a whole group now offers a way back for a few
+                            seconds — with its transactions intact — instead of asking you to be certain before
+                            anything has happened.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🎨</div>
+                        <h3>Colours you can tell apart <span class="tag-new">New</span></h3>
+                        <p>A blue-and-orange profit/loss palette for the roughly 8% of men who cannot reliably
+                            separate the usual green from the usual red. It applies everywhere at once — charts,
+                            cards, snackbars — not just the obvious places.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Full feature list ================= -->
+        <section class="section" id="features">
+            <div class="wrap">
+                <span class="eyebrow">The full list</span>
+                <h2 class="section-title">Everything in the app</h2>
+                <p class="section-subtitle">Filter by what you are trying to do.</p>
+
+                <div class="filter-bar" data-feature-filter role="group" aria-label="Filter features">
+                    <button class="chip" type="button" data-group="all" aria-pressed="true">All</button>
+                    <button class="chip" type="button" data-group="journal" aria-pressed="false">Journaling</button>
+                    <button class="chip" type="button" data-group="analytics" aria-pressed="false">Analytics</button>
+                    <button class="chip" type="button" data-group="discipline" aria-pressed="false">Discipline &amp;
+                        risk</button>
+                    <button class="chip" type="button" data-group="data" aria-pressed="false">Data &amp; backup</button>
+                    <button class="chip" type="button" data-group="tax" aria-pressed="false">Reports &amp; tax</button>
+                    <button class="chip" type="button" data-group="personal" aria-pressed="false">Personalise</button>
+                </div>
+
+                <div class="feature-grid" id="feature-grid">
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">📈</div>
+                        <h3>Trade journaling</h3>
+                        <p>Stocks, ETFs, futures, options and mutual funds, plus MTF as a mode on any position.
+                            Futures and options carry lots and lot size; mutual funds carry units and NAV. Nothing is
+                            forced into a shape that does not fit it.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">🏷️</div>
+                        <h3>Smart trade entry</h3>
+                        <p>NSE/BSE symbol auto-complete, reusable fee templates, sentiment and confidence at entry
+                            and exit, behavioural quick tags, image attachments, and a draft that survives you
+                            closing the screen mid-entry.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal analytics">
+                        <div class="feature-icon" aria-hidden="true">🧾</div>
+                        <h3>Transaction-level tracking</h3>
+                        <p>Buy in three batches and sell in two — the app records each leg, works out weighted
+                            average prices and total fees, and keeps track of what is still open.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal analytics">
+                        <div class="feature-icon" aria-hidden="true">📚</div>
+                        <h3>Trading books</h3>
+                        <p>Split your capital into books — long term, swing, F&amp;O — and get returns per book
+                            instead of one blended number that describes none of them. Existing trades can be
+                            assigned in bulk.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">🕒</div>
+                        <h3>Trade timeline &amp; replay</h3>
+                        <p>Every entry, add-on, partial exit, stop revision, note and rule rating for a position, in
+                            the order it happened. Read a trade back the way it unfolded rather than as a single
+                            row.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal discipline">
+                        <div class="feature-icon" aria-hidden="true">📉</div>
+                        <h3>Stop-loss revisions</h3>
+                        <p>Every move of a stop is appended with a date and a reason, and the original is preserved
+                            so R-multiple stays measured against the risk you actually took at entry.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">📝</div>
+                        <h3>Notes that stay searchable</h3>
+                        <p>Pre-trade thesis and post-trade review, both in Markdown, both searchable across your
+                            whole history with the matching line shown in the result.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">🧩</div>
+                        <h3>Unfinished trades</h3>
+                        <p>A list of closed trades missing something the app actually reads — exit reason, the high
+                            and low while you held it, the note you meant to write — each one saying what filling it
+                            in turns back on.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">🔁</div>
+                        <h3>Trade this again</h3>
+                        <p>Start a new entry pre-filled from a previous trade, so a setup you repeat does not have
+                            to be typed out from scratch every time.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">📊</div>
+                        <h3>36 interactive charts</h3>
+                        <p>Across five tabs: equity curve, R-multiple distribution, win/loss streaks,
+                            activity heatmaps, money flow, return distribution, trader profile, plan
+                            versus outcome, capital at risk, you against the index, and a whole tab on
+                            how far each trade ran.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">📐</div>
+                        <h3>The Move</h3>
+                        <p>A Charts tab built on the high and the low each trade reached while you held it: how far
+                            trades ran, where the stop belongs, what a fixed rule would have made instead, entry
+                            against exit, holding winners, what you left on the table, and every trade's range one
+                            by one.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">📑</div>
+                        <h3>23 analytics panels</h3>
+                        <p>Expectancy, drawdown analysis and the underwater curve, Sharpe and Sortino,
+                            recovery after a loss, cost of mistakes, pattern recognition, symbol loyalty,
+                            exit quality, MTF funding analysis — plus a live risk tab for open
+                            positions.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">🧾</div>
+                        <h3>What the trade actually cost</h3>
+                        <p>Brokerage, MTF interest and tax presented as deductions rather than statistics — the
+                            distance between the profit the market gave you and the profit you kept, each with a
+                            breakdown behind it.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">🤖</div>
+                        <h3>Insights, computed on your phone</h3>
+                        <p>Pattern recognition, Bayesian probability, association rule mining, Monte Carlo
+                            projection and regression — every one of them running locally. No trade data is sent to
+                            an AI service, because none is sent anywhere.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">🧮</div>
+                        <h3>Built-in calculators</h3>
+                        <p>Expected value and risk/reward on the trade entry screen, position sizing from your own
+                            risk-per-trade setting, a correlation matrix across your symbols, and an MTF interest
+                            calculator with slab-wise rates.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">💰</div>
+                        <h3>Capital deployed &amp; at risk</h3>
+                        <p>How much money is actually in the market right now, how much of it is exposed once your
+                            stops are counted, and what that looks like over time — per book, if you use books.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline">
+                        <div class="feature-icon" aria-hidden="true">🛡️</div>
+                        <h3>Risk limits &amp; guardrails</h3>
+                        <p>A daily loss cap, a portfolio-heat ceiling and a consecutive-loss threshold, checked as
+                            you enter a trade and again by an optional reminder the morning after a losing run. Shown,
+                            never enforced — the app does not get to veto your trade.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline">
+                        <div class="feature-icon" aria-hidden="true">📋</div>
+                        <h3>Trading rules &amp; discipline score</h3>
+                        <p>Write your own rules under Risk, Entry, Exit or Psychology. Rate each trade against them,
+                            get a 0–100 discipline score, and see the P&amp;L gap between the trades where you
+                            followed them and the ones where you did not.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline">
+                        <div class="feature-icon" aria-hidden="true">🧪</div>
+                        <h3>Rule simulator</h3>
+                        <p>Eight what-if rules replayed over your closed trades. Where the record cannot answer —
+                            both a stop and a target were reached, and which came first was never written down — it
+                            gives you a range and says so, rather than inventing a number.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline">
+                        <div class="feature-icon" aria-hidden="true">📓</div>
+                        <h3>Strategy playbook</h3>
+                        <p>Each setup gets a written definition of what it requires, sitting beside how that setup
+                            has actually performed. Strategies you no longer trade stop cluttering the list.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline analytics">
+                        <div class="feature-icon" aria-hidden="true">🎯</div>
+                        <h3>Plan versus outcome</h3>
+                        <p>Record the stop and target you set before entry, not an estimate worked out afterwards.
+                            The plan-vs-outcome chart then shows how often you actually held to either one — and
+                            what the stops you moved cost you.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline">
+                        <div class="feature-icon" aria-hidden="true">🚪</div>
+                        <h3>Exit reasons</h3>
+                        <p>Say why you closed — target hit, stop hit, thesis broke, nerves. Exit quality analysis
+                            then tells you which of those reasons has been costing you money, and which exits were
+                            decisions rather than flinches.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline">
+                        <div class="feature-icon" aria-hidden="true">🌡️</div>
+                        <h3>Tilt detection</h3>
+                        <p>Consecutive rule-breaking is flagged while it is happening, not discovered in a review
+                            three weeks later.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="data">
+                        <div class="feature-icon" aria-hidden="true">☁️</div>
+                        <h3>Google Drive backup</h3>
+                        <p>Manual or automatic backups into a folder in <em>your</em> Google Drive, with your trade
+                            screenshots bundled in rather than left behind. List them, restore any one of them on a
+                            new device, delete the old ones. The files never pass through us.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="data">
+                        <div class="feature-icon" aria-hidden="true">📥</div>
+                        <h3>CSV import that adapts to your file</h3>
+                        <p>Trade-level or transaction-level, headers matched automatically where they can be and by
+                            you where they cannot, with a sample value shown beside each column. The mapping is
+                            remembered per broker, and duplicates are flagged before anything is written.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="data">
+                        <div class="feature-icon" aria-hidden="true">📤</div>
+                        <h3>Export &amp; bulk operations</h3>
+                        <p>Export everything to a single file, or a selection to CSV. Long-press to multi-select,
+                            then delete, tag, export or re-type in one go — with undo on the destructive ones.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="data">
+                        <div class="feature-icon" aria-hidden="true">🔒</div>
+                        <h3>Privacy &amp; app lock</h3>
+                        <p>Trades live in encrypted local storage. Add a PIN, add fingerprint or face unlock, set
+                            how quickly the app re-locks, and hide every amount on the dashboard with one tap.
+                            Nothing about your positions leaves the device unless you ask it to.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="data">
+                        <div class="feature-icon" aria-hidden="true">🩹</div>
+                        <h3>It does not lose your journal</h3>
+                        <p>A screen that fails shows an error card instead of closing the app, and a local database
+                            file that will not open is set aside and rebuilt rather than taking the app down with
+                            it — with the fact that it happened reported to you rather than hidden.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="data">
+                        <div class="feature-icon" aria-hidden="true">📴</div>
+                        <h3>Works offline</h3>
+                        <p>Everything except backup, sign-in and subscription checks works with no connection at
+                            all. Losing signal shows a banner, not an error screen.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="data">
+                        <div class="feature-icon" aria-hidden="true">🔍</div>
+                        <h3>Filters, search and settings search</h3>
+                        <p>Filter trades by date, asset type, strategy, book, P&amp;L range, sentiment and tags —
+                            combined. Search symbols, search your notes, and search Settings itself.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="tax">
+                        <div class="feature-icon" aria-hidden="true">🧾</div>
+                        <h3>Tax reports</h3>
+                        <p>Closed positions sorted into long-term and short-term capital gains by holding period,
+                            matched FIFO lot by lot, across the Indian April–March financial year, exportable as CSV
+                            for your CA.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="tax discipline">
+                        <div class="feature-icon" aria-hidden="true">🔔</div>
+                        <h3>Reminders that arrive in time</h3>
+                        <p>A notification before a holding crosses from short-term into long-term, so the tax
+                            consequence of an exit is something you know about in advance — and an optional risk
+                            alert when you are past your own daily loss or exposure limit.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="tax">
+                        <div class="feature-icon" aria-hidden="true">📄</div>
+                        <h3>PDF trade insight reports</h3>
+                        <p>Performance, discipline and analytics for a week, a month, the year to date or a full
+                            financial year — or for exactly the set of trades your filters are showing, so "every
+                            F&amp;O trade tagged #revenge" can be a report too.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="personal">
+                        <div class="feature-icon" aria-hidden="true">🎛️</div>
+                        <h3>Choose what you see</h3>
+                        <p>Reorder and hide dashboard widgets, and switch individual charts and analytics cards on
+                            or off. A journal you only half use should not make you scroll past the other half.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="personal">
+                        <div class="feature-icon" aria-hidden="true">🎨</div>
+                        <h3>Appearance</h3>
+                        <p>Light, dark, or dark on a schedule. Pick an accent colour, and pick which colours mean
+                            profit and loss — red-green is not readable for everyone.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="personal">
+                        <div class="feature-icon" aria-hidden="true">♿</div>
+                        <h3>Readable by a screen reader</h3>
+                        <p>A chart drawn on a canvas means nothing to assistive technology, and reading its axis
+                            labels aloud is worse than silence. Each one carries a spoken summary of what it
+                            actually shows instead.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="personal">
+                        <div class="feature-icon" aria-hidden="true">💱</div>
+                        <h3>Seven currencies</h3>
+                        <p>INR (₹), USD ($), EUR (€), GBP (£), JPY (¥), KRW (₩) and THB (฿), switchable from
+                            Settings at any time — with lakh and crore grouping under INR and thousands everywhere
+                            else.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="personal">
+                        <div class="feature-icon" aria-hidden="true">📤</div>
+                        <h3>Share a trade or a chart</h3>
+                        <p>Turn any trade card or chart into an image you can send to a trading group, with the
+                            numbers you want shown and the ones you do not left out.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="personal">
+                        <div class="feature-icon" aria-hidden="true">ℹ️</div>
+                        <h3>Every metric explained</h3>
+                        <p>A guided tour on first launch, an info icon beside anything statistical, and a
+                            release-notes screen that says what changed in the version you just updated to.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Honest limits ================= -->
+        <section class="section section-alt">
+            <div class="wrap">
+                <span class="eyebrow">Before you install</span>
+                <h2 class="section-title">What it deliberately does not do</h2>
+                <p class="section-subtitle">Better to know now than to find out later.</p>
+                <div class="link-grid">
+                    <div class="feature-card">
+                        <h3>No broker connection</h3>
+                        <p>The app never touches your Demat or trading account. Trades arrive by typing, by CSV, or
+                            from a backup — which is also why it cannot place an order or lose you money directly.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>No live prices</h3>
+                        <p>It is a record of what you did, not a terminal. Open positions are valued from the
+                            figures you enter.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>No advice</h3>
+                        <p>Nothing in the app is a recommendation to buy or sell. Every statistic describes trades
+                            you have already made, and past results say nothing certain about the next one.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>No refunds</h3>
+                        <p>Subscription payments are final. We do not offer or process refunds — not for an unused
+                            period, not for a change of mind, and not against trading losses. The free tier is there
+                            so you can decide before you pay. See the <a href="terms.html#s6">Terms</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <h2>Start with your next trade</h2>
+            <p>Install it, log one position, and let the picture build from there.</p>
+            <div class="hero-actions">
+                <a class="btn btn-play"
+                    href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                    rel="noopener">
+                    <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                        <path fill="#00D2FF" d="M47 20c-9 6-15 17-15 32v408c0 15 6 26 15 32l231-236z" />
+                        <path fill="#FFCE00" d="M362 176l-84-48-58 60 58 60 84-48c19-11 19-13 0-24z" />
+                        <path fill="#00E676" d="M47 20c7-4 17-4 28 2l287 154-84 48-231-204z" />
+                        <path fill="#FF3D00" d="M47 492c7 4 17 4 28-2l287-154-84-48-231 204z" />
+                    </svg>
+                    <span class="play-lines">
+                        <span class="play-small">Get it on</span>
+                        <span class="play-big">Google Play</span>
+                    </span>
+                </a>
+                <a class="btn btn-ghost" href="faq.html">Read the FAQs first</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <span class="eyebrow">Legal &amp; support</span>
+                <h2 class="section-title">The full text, and how to get your data out</h2>
+                <p class="section-subtitle">Everything you agree to by installing, written out rather than
+                    summarised.</p>
+                <div class="link-grid">
+                    <a href="faq.html" class="link-card">
+                        <h3>FAQs</h3>
+                        <p>Seventy-odd questions on features, data, subscriptions and risk.</p>
+                    </a>
+                    <a href="privacy.html" class="link-card">
+                        <h3>Privacy Policy</h3>
+                        <p>What is collected, what is not, and your rights under Indian law.</p>
+                    </a>
+                    <a href="terms.html" class="link-card">
+                        <h3>Terms &amp; Conditions</h3>
+                        <p>Usage terms, disclaimers, liability limits and the no-refund policy.</p>
+                    </a>
+                    <a href="account-deletion.html" class="link-card">
+                        <h3>Account Deletion</h3>
+                        <p>How to have your account removed, and what that does and does not delete.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
-        &copy; 2026 Trader Insight. All rights reserved. | Not a financial advisory service.
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-brand">
+                    <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                    Trader Insight
+                </a>
+                <p>A trade journal that keeps your trades on your own device and tells you the truth about your
+                    habits.</p>
+                <a class="btn btn-play btn-sm"
+                    href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                    rel="noopener">
+                    <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                        <path fill="#00D2FF" d="M47 20c-9 6-15 17-15 32v408c0 15 6 26 15 32l231-236z" />
+                        <path fill="#FFCE00" d="M362 176l-84-48-58 60 58 60 84-48c19-11 19-13 0-24z" />
+                        <path fill="#00E676" d="M47 20c7-4 17-4 28 2l287 154-84 48-231-204z" />
+                        <path fill="#FF3D00" d="M47 492c7 4 17 4 28-2l287-154-84-48-231 204z" />
+                    </svg>
+                    <span class="play-lines">
+                        <span class="play-small">Get it on</span>
+                        <span class="play-big">Google Play</span>
+                    </span>
+                </a>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#whats-new">What's new</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a
+                            href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                            rel="noopener">Google Play</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                    <li><a href="account-deletion.html">Account Deletion</a></li>
+                    <li><a href="mailto:praveen.dev.mys@gmail.com">Contact support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Trader Insight. All rights reserved.</span>
+            <span>Not a financial advisory service. Trading involves risk.</span>
+        </div>
     </footer>
+
+    <button class="to-top" data-to-top type="button" aria-label="Back to top">↑</button>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Trader Insight",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Android",
+      "softwareVersion": "2026.8.2",
+      "description": "An on-device trade journal and analytics app for stocks, F&O, mutual funds and MTF, with 36 charts, 23 analytics panels, risk guardrails, discipline tracking, a rule simulator, LTCG/STCG tax reports and Google Drive backup.",
+      "url": "https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "description": "Free to start, with an optional premium subscription. Subscription payments are non-refundable."
+      }
+    }
+    </script>
+    <script src="site.js" defer></script>
 </body>
 
 </html>

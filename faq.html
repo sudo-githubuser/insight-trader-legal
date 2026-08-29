@@ -4,398 +4,1217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQs - Trader Insight</title>
-    <meta name="description" content="Frequently Asked Questions about Trader Insight trade journal and analytics app.">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-light: #e8f0fe;
-            --bg: #ffffff;
-            --text: #1a1a2e;
-            --text-secondary: #555;
-            --border: #e0e0e0;
-            --card-bg: #f9fafb;
-        }
+    <title>FAQs — Trader Insight</title>
+    <meta name="description"
+        content="Answers about Trader Insight: trade journaling, trading books, risk limits, the rule simulator, analytics, CSV import, Google Drive backup, LTCG/STCG tax reports, the no-refund subscription policy and privacy.">
+    <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Trader Insight">
+    <meta property="og:title" content="Trader Insight — Frequently Asked Questions">
+    <meta property="og:image" content="app-icon.png">
+    <meta property="og:description" content="Everything people ask about the app, its data handling and its limits.">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="app-icon.png">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        .nav {
-            background: #1a1a2e;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-brand {
-            color: white;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .nav-links a.active {
-            color: white;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 2px;
-        }
-
-        .content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px 60px;
-        }
-
-        .content h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .subtitle {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-        }
-
-        .faq-category {
-            margin-top: 28px;
-        }
-
-        .faq-category-title {
-            background: var(--primary-light);
-            color: var(--primary);
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 15px;
-            margin-bottom: 10px;
-        }
-
-        .faq-item {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 8px;
-            overflow: hidden;
-        }
-
-        .faq-question {
-            padding: 14px 16px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            user-select: none;
-        }
-
-        .faq-question::after {
-            content: '+';
-            font-size: 20px;
-            font-weight: 400;
-            color: var(--text-secondary);
-            flex-shrink: 0;
-            margin-left: 12px;
-        }
-
-        .faq-item.open .faq-question::after {
-            content: '−';
-        }
-
-        .faq-answer {
-            display: none;
-            padding: 0 16px 14px;
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            white-space: pre-line;
-        }
-
-        .faq-item.open .faq-answer {
-            display: block;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 24px;
-            font-size: 12px;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 600px) {
-            .content h1 {
-                font-size: 22px;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-        }
-    </style>
+    <!-- The same three families the app bundles: Space Grotesk for words,
+         Inter for reading, JetBrains Mono for figures. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('ti-theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <nav class="nav">
-        <a href="index.html" class="nav-brand">Trader Insight</a>
-        <div class="nav-links">
-            <a href="terms.html">Terms</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="faq.html" class="active">FAQs</a>
-            <a href="account-deletion.html">Account Deletion</a>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                Trader Insight
+            </a>
+            <div class="nav-tools">
+                <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme">☾</button>
+                <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false"
+                    aria-controls="nav-links" aria-label="Menu">☰</button>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html#whats-new">What's new</a>
+                <a href="index.html#features">Features</a>
+                <a href="faq.html" class="active" aria-current="page">FAQs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="account-deletion.html">Account Deletion</a>
+            </div>
         </div>
     </nav>
 
-    <div class="content">
-        <h1>Frequently Asked Questions</h1>
-        <p class="subtitle">Find answers to common questions about Trader Insight</p>
+    <main id="main" class="prose-wrap">
+        <header class="page-head">
+            <span class="eyebrow">Help &amp; support</span>
+            <h1>Frequently asked questions</h1>
+            <p class="subtitle">What the app does, what it refuses to do, what happens to your data, and what you are
+                agreeing to if you subscribe.</p>
+        </header>
 
-        <!-- General -->
-        <div class="faq-category">
-            <div class="faq-category-title">General</div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">What is Trader Insight?</div>
-                <div class="faq-answer">Trader Insight is a personal trade journaling and analytics app. It helps you
-                    track, analyze, and review your trading performance with advanced analytics, AI-powered insights,
-                    and detailed charts. It is NOT a trading platform, broker, or financial advisor.</div>
+        <div class="faq-tools">
+            <div class="search-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                </svg>
+                <label class="visually-hidden" for="faq-search">Search the FAQs</label>
+                <input type="search" id="faq-search" placeholder="Search — try &quot;backup&quot;, &quot;tax&quot;, &quot;books&quot;"
+                    autocomplete="off">
             </div>
+            <button class="chip" type="button" data-faq-toggle-all>Expand all</button>
+        </div>
+        <p class="faq-count" id="faq-count" role="status" aria-live="polite"></p>
 
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Is Trader Insight a financial advisory service?
-                </div>
-                <div class="faq-answer">No. Trader Insight is purely a journaling and analytics tool. All insights,
-                    projections, and statistical analyses are for informational and educational purposes only. They do
-                    not constitute financial advice. Always do your own research (DYOR) and consult a SEBI-registered
-                    investment advisor before making financial decisions.</div>
-            </div>
+        <div id="faq-list">
 
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Who should use this app?</div>
-                <div class="faq-answer">Trader Insight is designed for retail traders and investors in India (and
-                    worldwide) who want to track their trades, understand their performance patterns, and improve their
-                    trading discipline. You must be at least 18 years old to use the app.</div>
-            </div>
+            <!-- ================= General ================= -->
+            <section class="faq-category" id="cat-general">
+                <h2 class="faq-category-title">General</h2>
 
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Does the app connect to my Demat or trading account?
-                </div>
-                <div class="faq-answer">No. The app does not connect to any Demat account, brokerage account, or trading
-                    platform. All trade data is entered manually by you or imported from CSV/JSON files.</div>
-            </div>
+                <details class="faq-item" id="q-what-is-it">
+                    <summary>What is Trader Insight?</summary>
+                    <div class="faq-answer">
+                        <p>A trade journal and analytics app for your phone. You record the trades you have taken, and
+                            it works out what your performance, your risk and your discipline actually look like —
+                            across 36 charts, 23 analytics panels, a rule simulator, discipline scoring, PDF and tax
+                            reports, and Google Drive backup.</p>
+                        <p>It is <strong>not</strong> a trading platform, a broker, or a financial advisor.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-not-advice">
+                    <summary>Is this a financial advisory service?</summary>
+                    <div class="faq-answer">
+                        <p>No. Every insight, projection and statistic in the app describes trades you have already
+                            made. None of it is a recommendation. Do your own research and speak to a SEBI-registered
+                            investment advisor before making financial decisions.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-who-for">
+                    <summary>Who is it for?</summary>
+                    <div class="faq-answer">
+                        <p>Retail traders and investors who want an honest record of what they have done and why. It
+                            suits people running more than one style at once — long-term holdings alongside swing
+                            trades alongside F&amp;O — because it can keep those separate rather than blending them
+                            into one meaningless average.</p>
+                        <p>You must be at least 18 to use it.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-broker">
+                    <summary>Does it connect to my Demat or broker account?</summary>
+                    <div class="faq-answer">
+                        <p>No, and it is not planned. Trades get in by typing them, by importing a CSV, or by restoring
+                            a backup. That is also why the app can never place an order on your behalf.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-live-prices">
+                    <summary>Does it show live prices?</summary>
+                    <div class="faq-answer">
+                        <p>No. It is a record of what you did, not a market terminal. Open positions are valued from
+                            the numbers you enter.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-asset-types">
+                    <summary>Which asset types can I record?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li><strong>Stocks</strong> — with NSE/BSE symbol auto-complete</li>
+                            <li><strong>ETFs</strong></li>
+                            <li><strong>Futures</strong> — with lots and lot size</li>
+                            <li><strong>Options</strong> — with lots, lot size and exit lots</li>
+                            <li><strong>Mutual funds</strong> — with units and NAV on both sides</li>
+                        </ul>
+                        <p>Any position can additionally be marked as <strong>MTF</strong> (margin trade funding),
+                            which turns on interest-rate tracking with slab-wise rates and a separate set of MTF
+                            analytics.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-platforms">
+                    <summary>Which platforms is it available on?</summary>
+                    <div class="faq-answer">
+                        <p>Android, on the Google Play Store. <a
+                                href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                                rel="noopener">Get it here</a>.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Getting started ================= -->
+            <section class="faq-category" id="cat-start">
+                <h2 class="faq-category-title">Getting started</h2>
+
+                <details class="faq-item" id="q-onboarding">
+                    <summary>What happens the first time I open the app?</summary>
+                    <div class="faq-answer">
+                        <p>A short guided tour walks through adding a trade, browsing your history, reading the
+                            analytics and finding Settings. You can skip it, and it will not come back.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-first-trade">
+                    <summary>Do I have to enter my whole trading history before it is useful?</summary>
+                    <div class="faq-answer">
+                        <p>No, but more history means better analysis. Roughly:</p>
+                        <ul>
+                            <li>Basic analytics — from about 5 trades</li>
+                            <li>Monte Carlo projection — 10+ closed trades</li>
+                            <li>Association rule mining and regression — 15+ trades</li>
+                        </ul>
+                        <p>If you already have a spreadsheet, importing it as CSV is far quicker than typing.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-metric-tooltips">
+                    <summary>I do not know what R-multiple or Sharpe ratio means.</summary>
+                    <div class="faq-answer">
+                        <p>Neither do most people on day one. Every statistical metric in the app carries a small info
+                            icon — tap it and you get a plain explanation of what the number means and how it was
+                            worked out, in place, without leaving the screen.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-settings-search">
+                    <summary>I cannot find a setting.</summary>
+                    <div class="faq-answer">
+                        <p>Use the search icon at the top of the Settings screen. It searches by what a setting does
+                            rather than what its card is called — "fingerprint" and "pin" both find App Lock, "stcg"
+                            finds Tax Reports, "drive" finds Backup &amp; Restore.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Trade entry ================= -->
+            <section class="faq-category" id="cat-entry">
+                <h2 class="faq-category-title">Trade entry &amp; management</h2>
+
+                <details class="faq-item" id="q-trade-fields">
+                    <summary>What can I record against a trade?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>Symbol, asset type, direction, entry and exit dates and prices, quantity</li>
+                            <li>Fees, applied from a reusable fee template</li>
+                            <li>Strategy and free-form tags</li>
+                            <li>Sentiment at entry and exit — calm, confident, fear, FOMO, greedy, uncertain</li>
+                            <li>Confidence, on a 1–5 scale</li>
+                            <li>The stop and the target you set <em>before</em> entering</li>
+                            <li>Pre-trade notes: thesis, levels, catalyst — Markdown supported</li>
+                            <li>Post-trade notes: what you learned — Markdown supported</li>
+                            <li>An exit reason: target hit, stop hit, thesis broke, and so on</li>
+                            <li>Behavioural quick tags: #revenge, #fomo, #planned, #news, #earnings</li>
+                            <li>Screenshots of the chart or setup</li>
+                            <li>Your trading-rule checklist for that trade</li>
+                            <li>Futures/options: lots, lot size, exit lots · Mutual funds: units and NAV · MTF:
+                                leverage and interest rate</li>
+                            <li>Which book the trade belongs to</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-transactions">
+                    <summary>What is transaction-level tracking?</summary>
+                    <div class="faq-answer">
+                        <p>It lets one position hold many buys and sells. Bought in three tranches and sold in two?
+                            Record all five. The app derives the weighted average entry and exit, the total fees, the
+                            quantity still open, and a timeline of what happened when.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-draft">
+                    <summary>I got interrupted halfway through adding a trade.</summary>
+                    <div class="faq-answer">
+                        <p>The entry is kept as a draft. Reopen the add-trade screen and it offers to carry on where
+                            you left off rather than starting from an empty form.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-trade-again">
+                    <summary>Can I repeat a setup without retyping it?</summary>
+                    <div class="faq-answer">
+                        <p>Yes — "trade this again" opens a new entry pre-filled from an existing trade. Change the
+                            price and the date and you are done.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-fee-templates">
+                    <summary>What are fee templates?</summary>
+                    <div class="faq-answer">
+                        <p>Reusable presets for brokerage, taxes and charges — one for equity delivery, one for F&amp;O
+                            intraday, whatever matches your broker. Set them up once in Settings and apply them with a
+                            tap when adding a trade.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-calculators">
+                    <summary>What calculators are built in?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li><strong>Expected value</strong> — what a trade is worth given your win rate and your
+                                reward-to-risk ratio, on the entry screen</li>
+                            <li><strong>Risk/reward</strong> — position size against the risk you are willing to take
+                            </li>
+                            <li><strong>MTF interest</strong> — slab-wise rates, in Settings</li>
+                            <li><strong>Correlation matrix</strong> — how much your symbols move together, so you know
+                                whether five positions are really one bet</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-undo">
+                    <summary>I deleted something by accident.</summary>
+                    <div class="faq-answer">
+                        <p>Deleting a trade, a transaction or a group shows an undo option for a few seconds
+                            afterwards. Take it and nothing is lost.</p>
+                        <p>Once that window closes the deletion is final on the device — but a Google Drive backup or a
+                            JSON export from before it still has the record.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-bulk">
+                    <summary>How do bulk operations work?</summary>
+                    <div class="faq-answer">
+                        <p>Long-press any trade group to enter selection mode, then select individually or use Select
+                            All. From there you can:</p>
+                        <ul>
+                            <li>Delete several trades at once, with a confirmation and an undo</li>
+                            <li>Add a tag to all of them</li>
+                            <li>Assign them to a book</li>
+                            <li>Export just the selection to CSV</li>
+                            <li>Change their asset type</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-filters">
+                    <summary>What can I filter my trades by?</summary>
+                    <div class="faq-answer">
+                        <p>Date range, asset type, strategy, book, P&amp;L range, sentiment, quick tags, financial
+                            year, and a text search on the symbol. Filters combine, so you can ask for "F&amp;O trades
+                            in the swing book, tagged #fomo, that lost money last quarter".</p>
+                        <p>Your notes are searchable separately, and results show the line that matched.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Books ================= -->
+            <section class="faq-category" id="cat-books">
+                <h2 class="faq-category-title">Trading books &amp; capital</h2>
+
+                <details class="faq-item" id="q-books">
+                    <summary>What is a trading book?</summary>
+                    <div class="faq-answer">
+                        <p>One pot of capital, kept mentally separate from the others. Most people run long-term
+                            investing, swing trading and F&amp;O as genuinely different activities with different money
+                            behind them — and mixing them makes every aggregate less meaningful. A 40% return on a
+                            small swing book reads very differently once it has been averaged against a large
+                            buy-and-hold position.</p>
+                        <p>Create the books you actually use, assign trades to them, and the app reports each one on
+                            its own terms.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-books-optional">
+                    <summary>Do I have to use books?</summary>
+                    <div class="faq-answer">
+                        <p>No. There are none until you create one, and until then nothing about the app changes. It
+                            deliberately does not seed "Swing" and "Long term" for you, because that would put every
+                            trade you already have into a book you never chose.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-assign-books">
+                    <summary>I have hundreds of existing trades. Do I assign them one at a time?</summary>
+                    <div class="faq-answer">
+                        <p>No — there is a dedicated screen for assigning existing trades to books in bulk, and the
+                            books screen shows how many trades sit in each one and how many are still unassigned.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-capital">
+                    <summary>How does capital tracking work?</summary>
+                    <div class="faq-answer">
+                        <p>You tell the app how much capital each book holds. It then reports how much is deployed
+                            right now, how much is at risk given your recorded stops, and how both have moved over
+                            time. Returns become percentages of the capital actually behind them rather than of
+                            whatever happened to be traded.</p>
+                        <p>If you have not entered a capital figure, the app says so rather than showing a zero — an
+                            unknown is not the same as nothing.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Discipline ================= -->
+            <section class="faq-category" id="cat-discipline">
+                <h2 class="faq-category-title">Rules, discipline &amp; the simulator</h2>
+
+                <details class="faq-item" id="q-risk-limits">
+                    <summary>What are risk limits?</summary>
+                    <div class="faq-answer">
+                        <p>Three ceilings you set for yourself in Settings:</p>
+                        <ul>
+                            <li><strong>Daily loss cap</strong> - an amount, or a percentage of your capital, that one
+                                day is allowed to cost you</li>
+                            <li><strong>Portfolio heat</strong> - how much of your capital may be at risk across all
+                                open positions at once, counting your stops</li>
+                            <li><strong>Losing streak</strong> - how many losses in a row before you want to be told</li>
+                        </ul>
+                        <p>They are checked while you are entering a trade, on the risk plan card, and again by an
+                            optional reminder the morning after a losing run. There is also a default risk-per-trade
+                            percentage that the position-size calculator works from.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-risk-block">
+                    <summary>Will a risk limit stop me from taking a trade?</summary>
+                    <div class="faq-answer">
+                        <p>No. It says its piece and gets out of the way. A limit that blocks a trader is a limit that
+                            gets switched off, and then it protects nobody - so the warning is shown, louder if you are
+                            already past the line, and the decision stays yours.</p>
+                        <p>Where it cannot state your position exactly - open trades with no stop recorded, so the true
+                            exposure is unknown - it says so instead of quoting a number it cannot stand behind.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-stop-moved">
+                    <summary>I moved my stop. Does that ruin my R-multiple?</summary>
+                    <div class="faq-answer">
+                        <p>No, because the original is not overwritten. The stop you set at entry stays as the
+                            denominator R-multiple is measured against - that is the risk you actually took - and every
+                            later move is appended as a revision with its date and, if you give one, a reason.</p>
+                        <p>So "I keep widening my stops" stops being a suspicion and becomes something you can look at,
+                            next to what those revisions cost you.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-rules">
+                    <summary>What is the trading rules &amp; discipline tracker?</summary>
+                    <div class="faq-answer">
+                        <p>You define your own rules — "never risk more than 2% per trade", "always set a stop", "no
+                            trading in the first fifteen minutes" — grouped under Risk, Entry, Exit, Psychology or
+                            Custom.</p>
+                        <p>When you add a trade, your active rules appear as a checklist. The app scores each trade
+                            0–100 on adherence, tracks the score over time, and shows the P&amp;L difference between
+                            the trades where you followed your rules and the ones where you did not.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-discipline-score">
+                    <summary>How is the discipline score calculated?</summary>
+                    <div class="faq-answer">
+                        <p>It is the proportion of your active rules you marked as followed for that trade, expressed
+                            out of 100. Your overall score is the average across trades.</p>
+                        <p>The discipline analytics card puts money next to it — for example "trades following all
+                            rules: +₹12,400 average; rule-breaking trades: −₹8,200 average". That gap is usually the
+                            most useful number in the app.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-tilt">
+                    <summary>What is the tilt meter?</summary>
+                    <div class="faq-answer">
+                        <p>It watches for consecutive rule-breaking — what traders call going on tilt — and warns you
+                            while it is happening, rather than letting you discover it in a review three weeks later.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-simulator">
+                    <summary>What does the rule simulator do?</summary>
+                    <div class="faq-answer">
+                        <p>It replays your closed trades as if you had followed a rule you did not. Eight rules are
+                            available:</p>
+                        <ul>
+                            <li>Close anything that traded a set percentage against you</li>
+                            <li>Close at the stop you had actually written down before entry</li>
+                            <li>Close anything that traded a set percentage in your favour</li>
+                            <li>Skip trades carrying a behaviour tag</li>
+                            <li>Skip trades entered in a given state of mind</li>
+                            <li>Skip a whole strategy</li>
+                            <li>Skip trades taken with no stop written down</li>
+                            <li>Hold no position larger than a set amount</li>
+                        </ul>
+                        <p>Every trade comes back with a verdict — unchanged, skipped, exit moved, resized — and one
+                            line of plain English explaining it.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-simulator-honest">
+                    <summary>Can the simulator really know what would have happened?</summary>
+                    <div class="faq-answer">
+                        <p>Only where your record can answer it, and it will tell you when it cannot.</p>
+                        <p>If both your stop and your target were reached during a trade, which came first was never
+                            written down — so the simulator returns a <strong>range</strong> and labels the result
+                            ambiguous, instead of picking a number and presenting it as fact. Rules that would need a
+                            price the record never held, such as "what if I had held five more days", are deliberately
+                            not offered at all. There is no honest way to answer those from a journal.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-playbook">
+                    <summary>What is the strategy playbook?</summary>
+                    <div class="faq-answer">
+                        <p>A written definition of each setup you trade — what has to be true before you take it —
+                            sitting directly beside how that setup has actually performed across your history. It is
+                            the difference between a strategy you believe in and one the numbers support.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-exit-reason">
+                    <summary>Why does it ask me why I exited?</summary>
+                    <div class="faq-answer">
+                        <p>Because the exit is where most of the money is made or lost, and the reason is the part
+                            nobody remembers a month later. Recording it lets the exit-quality analysis tell you
+                            which reasons — "nerves", say, versus "target hit" — have been the expensive ones.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-plan-vs-outcome">
+                    <summary>What is plan versus outcome?</summary>
+                    <div class="faq-answer">
+                        <p>The app stores the stop and the target you set before entering, as recorded figures rather
+                            than estimates reconstructed afterwards. The plan-vs-outcome chart then shows how often
+                            you actually held to them — and what it cost when you did not.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Analytics ================= -->
+            <section class="faq-category" id="cat-analytics">
+                <h2 class="faq-category-title">Analytics, charts &amp; insights</h2>
+
+                <details class="faq-item" id="q-ai">
+                    <summary>How do the AI insights work, and where do they run?</summary>
+                    <div class="faq-answer">
+                        <p>They analyse your past trades using statistical models — pattern recognition, Bayesian
+                            probability, association rule mining, Monte Carlo simulation and regression.</p>
+                        <p><strong>All of it runs on your phone.</strong> No trade data is sent to an external AI
+                            service, because no trade data is sent anywhere at all. Insights are available as an
+                            overview, all-time, and last-30-days.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-trust-ai">
+                    <summary>Should I trade on what the insights say?</summary>
+                    <div class="faq-answer">
+                        <p>No. They describe patterns in trades you have already made. They are not forecasts, and
+                            past results guarantee nothing about the next trade. Use them to understand your own
+                            behaviour, not to pick positions.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-monte-carlo">
+                    <summary>What is the Monte Carlo simulation?</summary>
+                    <div class="faq-answer">
+                        <p>It shuffles your own historical results a thousand times to show the spread of equity
+                            paths they could have produced — probability of ending in profit, the drawdowns you
+                            should expect to sit through, the bad-luck scenarios. It is a way of seeing how much of
+                            your result was variance. It is not a prediction.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-charts">
+                    <summary>What charts are there?</summary>
+                    <div class="faq-answer">
+                        <p>36 of them, across five tabs, every one of which you can switch off.</p>
+                        <p><strong>Overview</strong> — five:</p>
+                        <ul>
+                            <li>Win/loss distribution and rolling win rate</li>
+                            <li>P&amp;L timeline and net profit line</li>
+                            <li>Performance by weekday</li>
+                        </ul>
+                        <p><strong>Analysis</strong> — nine:</p>
+                        <ul>
+                            <li>Equity curve and monthly performance</li>
+                            <li>R-multiple distribution</li>
+                            <li>Trade duration and time versus return</li>
+                            <li>Plan versus outcome</li>
+                            <li>Strategy performance</li>
+                            <li>Position sizing and position sizing analysis</li>
+                        </ul>
+                        <p><strong>The Move</strong> — seven, all drawn from the high and the low each trade
+                            reached while you held it:</p>
+                        <ul>
+                            <li>How far trades ran — MAE/MFE, maximum adverse and favourable excursion</li>
+                            <li>Where the stop belongs — how much heat your winners took before they worked</li>
+                            <li>If you had a rule — what a fixed stop or target would have made instead</li>
+                            <li>Entry against exit — which half of the trade you time better</li>
+                            <li>Holding winners — whether you are learning to sit through a move</li>
+                            <li>Left on the table — profit a trade showed you and did not pay out</li>
+                            <li>The move, trade by trade — each range, with where you got in and out</li>
+                        </ul>
+                        <p><strong>Activity</strong> — six:</p>
+                        <ul>
+                            <li>Trading calendar, activity heatmap and trade distribution</li>
+                            <li>Asset allocation and capital at risk</li>
+                            <li>What moves together — the correlation between your symbols</li>
+                        </ul>
+                        <p><strong>Alpha</strong> — nine:</p>
+                        <ul>
+                            <li>You against the index, and alpha</li>
+                            <li>Strategies side by side, and whether each is still working</li>
+                            <li>Trader profile and win/loss streaks</li>
+                            <li>Money flow and the P&amp;L waterfall</li>
+                            <li>Return distribution</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-widgets">
+                    <summary>What analytics panels are there?</summary>
+                    <div class="faq-answer">
+                        <p>23, across four tabs.</p>
+                        <p><strong>Overview</strong> — four:</p>
+                        <ul>
+                            <li>Expectancy and win rate</li>
+                            <li>Profit factor, win-to-loss, holding period and what it all cost</li>
+                            <li>Month by month, with the best and worst of them</li>
+                            <li>Best and worst trades</li>
+                        </ul>
+                        <p><strong>Risk</strong> — five:</p>
+                        <ul>
+                            <li>The rule simulator</li>
+                            <li>Return against risk — Sharpe, Sortino and Calmar, each in plain English</li>
+                            <li>Worst it got — how deep the drawdowns were and how long they took to
+                                recover</li>
+                            <li>The underwater curve behind them</li>
+                            <li>Ulcer, recovery factor, gain to pain and Kelly</li>
+                        </ul>
+                        <p><strong>MTF</strong> — six:</p>
+                        <ul>
+                            <li>Borrowed right now, and against what</li>
+                            <li>What funding cost, and the return it has to beat</li>
+                            <li>Funded versus your own money</li>
+                            <li>Where the interest went</li>
+                            <li>Funded amount versus profit</li>
+                            <li>Interest, month by month</li>
+                        </ul>
+                        <p><strong>Habits</strong> — eight:</p>
+                        <ul>
+                            <li>Trading discipline, with the P&amp;L impact of following your rules</li>
+                            <li>Exit quality and the cost of mistakes</li>
+                            <li>Recovery after a loss</li>
+                            <li>Symbol loyalty — the names you keep coming back to</li>
+                            <li>What your notes say</li>
+                            <li>Pattern recognition</li>
+                            <li>Repeated trades</li>
+                        </ul>
+                        <p>The Live Risk tab is separate again, and covers everything currently
+                            open.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-choose-charts">
+                    <summary>That is a lot. Can I turn some of it off?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, and you should. Individual charts and analytics cards can each be switched on or off,
+                            and dashboard widgets can be reordered or hidden. A journal you only half use should not
+                            make you scroll past the other half.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-dashboard">
+                    <summary>Can I customise the dashboard?</summary>
+                    <div class="faq-answer">
+                        <p>Yes — show, hide and reorder every widget on it: portfolio overview, open positions,
+                            capital, books, recent trades, insights preview, tax settings. Configure it from the
+                            dashboard's customise button or from Settings.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-share">
+                    <summary>Can I share a trade or a chart?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. Any trade card or chart can be turned into an image to send on. You choose what the
+                            card shows, so you can share a result without sharing your position size.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-charges">
+                    <summary>Where do I see what brokerage and taxes actually cost me?</summary>
+                    <div class="faq-answer">
+                        <p>On the dashboard, as a deduction rather than a statistic. Brokerage, MTF interest and tax are
+                            shown as the distance between the profit the market gave you and the profit you kept, with a
+                            breakdown behind each one.</p>
+                        <p>Tax rates are recorded per financial year, so a year with no rate set says exactly that
+                            rather than quietly reporting zero.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-unfinished">
+                    <summary>One of the analytics cards is empty. Why?</summary>
+                    <div class="faq-answer">
+                        <p>Almost always a field that was never filled in. Exit quality has nothing to group by without
+                            exit reasons; everything on The Move tab needs the high and low a position reached
+                            while you held it.</p>
+                        <p>Rather than leave you guessing, the app keeps a list of closed trades missing something it
+                            actually reads - exit reason, high and low, the post-trade note - and says what each gap is
+                            switching off. Filling them in is optional; a trade with no tag is not "unfinished".</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-wrong-analytics">
+                    <summary>What if the analytics look wrong?</summary>
+                    <div class="faq-answer">
+                        <p>Every figure is derived from what you entered, so a wrong input produces a wrong output —
+                            most often a missing fee, a wrong quantity, or a trade recorded under the wrong asset
+                            type. Check the underlying trade first. Verify anything important independently before
+                            acting on it, and see the <a href="terms.html">Terms</a> on accuracy.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Import / export / backup ================= -->
+            <section class="faq-category" id="cat-data">
+                <h2 class="faq-category-title">Import, export &amp; backup</h2>
+
+                <details class="faq-item" id="q-csv-import">
+                    <summary>Can I import trades from a CSV?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, in two shapes:</p>
+                        <ul>
+                            <li><strong>Trade-level</strong> — one row is one complete trade, entry and exit together
+                            </li>
+                            <li><strong>Transaction-level</strong> — one row is one BUY or one SELL, and the app
+                                assembles them into positions</li>
+                        </ul>
+                        <p>Duplicates against trades you already have are flagged before anything is written, and
+                            the column mapping you settled on is remembered - so the next statement from the same
+                            broker imports without being taught the file format again.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-column-matching">
+                    <summary>My broker's CSV has different column names. Will it still work?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. The app matches every header it recognises — including awkward real-world ones like
+                            <code>Symbol NSE/BSE</code>, <code>NSE Code</code> and <code>Exchange Ticker</code> — and
+                            then shows you a "match your columns" screen for anything left over, with a sample value
+                            from your own file beside each column so you can choose by looking rather than guessing.
+                        </p>
+                        <p>Optional fields can be left unmatched. Only the required ones have to be filled in before
+                            you can continue.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-mapping-closed">
+                    <summary>I closed the column-matching screen by accident. Do I have to pick the file again?</summary>
+                    <div class="faq-answer">
+                        <p>No. Your file stays loaded and the import screen offers a "match columns" button to get back
+                            into it. Only pressing <strong>Cancel</strong> clears the file — because that is the one
+                            that means "not this file" rather than "not just now".</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-drive-backup">
+                    <summary>How does Google Drive backup work?</summary>
+                    <div class="faq-answer">
+                        <p>Sign in with your Google account and the app writes your data to a folder in
+                            <strong>your</strong> Drive. From the backup screen you can:</p>
+                        <ul>
+                            <li>Back up on demand, or leave automatic backups running</li>
+                            <li>See every backup you have made</li>
+                            <li>Restore any one of them, on this device or a new one</li>
+                            <li>Delete old backups</li>
+                        </ul>
+                        <p>A backup is your journal as data plus every screenshot it refers to, bundled together, so
+                            restoring on a new phone brings the images back with the trades rather than leaving them
+                            behind.</p>
+                        <p>The files go straight from your phone to your Drive. They never pass through any server of
+                            ours, and we cannot read them.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-drive-scopes">
+                    <summary>Backup says it does not have permission. What do I do?</summary>
+                    <div class="faq-answer">
+                        <p>Reconnect Drive from Settings → Backup &amp; Restore, and when Google asks for access,
+                            allow it. The app requests only <code>drive.file</code> — permission to read and write
+                            the files it creates itself, and nothing else in your Drive.</p>
+                        <p>Signing in on its own does not grant Drive access; that is a second, separate consent, and
+                            it is only ever asked for when you actually open backup.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-export">
+                    <summary>How do I get my data out?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li><strong>Export Data</strong> in Settings writes everything — trades, transactions and
+                                settings — to a file</li>
+                            <li><strong>CSV export</strong> from the trades screen, for all trades or just a selection
+                            </li>
+                            <li><strong>Tax CSV</strong> from the tax report, formatted for a CA</li>
+                            <li><strong>Google Drive backup</strong>, restorable back into the app</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-uninstall">
+                    <summary>What happens to my data if I uninstall?</summary>
+                    <div class="faq-answer">
+                        <p>It is gone. Everything lives on the device, so uninstalling deletes it and we cannot
+                            recover it for you — we never had a copy. Back up to Drive or export before you uninstall,
+                            change phone, or factory reset.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-new-phone">
+                    <summary>How do I move to a new phone?</summary>
+                    <div class="faq-answer">
+                        <p>Back up to Google Drive on the old phone, install the app on the new one, sign in with the
+                            same Google account, and restore from the backup screen.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Reports & tax ================= -->
+            <section class="faq-category" id="cat-tax">
+                <h2 class="faq-category-title">Reports &amp; tax</h2>
+
+                <details class="faq-item" id="q-reports">
+                    <summary>What reports can I generate?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li><strong>Trade insight reports</strong> — a PDF covering performance, discipline and
+                                analytics for a week, a month, the year to date or a full financial year</li>
+                            <li><strong>A report of exactly what you are looking at</strong> — the All Trades screen
+                                can send its current filters into the same PDF, so "every F&amp;O trade in FY 24-25
+                                tagged #revenge" is as easy to produce as a calendar month</li>
+                            <li><strong>Tax reports</strong> — long-term and short-term capital gains, exportable as
+                                CSV</li>
+                        </ul>
+                        <p>Both are under Settings → Reports.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-tax-report">
+                    <summary>How does the tax report work?</summary>
+                    <div class="faq-answer">
+                        <p>It sorts your closed positions into long-term and short-term capital gains by holding
+                            period, over the Indian April–March financial year, and totals each. Where you bought a
+                            symbol in several batches and sold part of it, the sale is matched against your lots
+                            first-in-first-out, so a partial exit is not treated as though it all came from one
+                            purchase.</p>
+                        <p>Rates are configurable per financial year in Settings, and the whole thing exports as CSV
+                            for your chartered accountant.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-tax-advice">
+                    <summary>Can I file directly from the report?</summary>
+                    <div class="faq-answer">
+                        <p>No, and you should not treat it as tax advice. It is a working document to hand to whoever
+                            files for you. Your own situation — carry-forward losses, F&amp;O treated as business
+                            income, exemptions, set-offs — is between you and your accountant.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-risk-alert">
+                    <summary>Can it warn me when I am past my own limits?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, as an optional notification: the morning after a losing run, or while more of your
+                            capital is at risk than the ceiling you set allows. Both come from the risk limits in
+                            Settings, and both can be turned off there.</p>
+                        <p>Notifications are scheduled on the device. Nothing about the position is sent anywhere to
+                            produce them.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-ltcg-alert">
+                    <summary>What are the holding-period alerts?</summary>
+                    <div class="faq-answer">
+                        <p>An optional notification shortly before one of your holdings crosses from short-term into
+                            long-term, so that the tax consequence of selling is something you know in advance rather
+                            than discover at filing time. Turn it on or off in Settings.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Privacy ================= -->
+            <section class="faq-category" id="cat-privacy">
+                <h2 class="faq-category-title">Data &amp; privacy</h2>
+
+                <details class="faq-item" id="q-where-stored">
+                    <summary>Where is my data stored?</summary>
+                    <div class="faq-answer">
+                        <p>In encrypted local storage on your device. Trades, notes, rules, books, settings and
+                            analytics never leave it — there is no account sync and no server-side copy.</p>
+                        <p>The one exception is Google Drive backup, which you switch on yourself and which writes to
+                            your own Drive.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-can-you-see">
+                    <summary>Can you see my trades?</summary>
+                    <div class="faq-answer">
+                        <p>No. We have no access to them at any point. There is no database of user trades to breach,
+                            subpoena or sell, because it does not exist. Even your Drive backups are in your Drive,
+                            under your Google account.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-security">
+                    <summary>How is the app itself secured?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>Encrypted local storage</li>
+                            <li>PIN lock for opening the app</li>
+                            <li>Fingerprint or face unlock</li>
+                            <li>A configurable auto-lock delay</li>
+                        </ul>
+                        <p>All under Settings → Security.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-hide-amounts">
+                    <summary>Can I hide my P&amp;L when someone is looking over my shoulder?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. One tap on the dashboard masks every amount on it, and the setting is remembered, so the
+                            app opens the way you left it. Useful on a train, or when handing your phone to someone to
+                            look at a chart without also handing them your account size.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-delete-account">
+                    <summary>How do I delete my account?</summary>
+                    <div class="faq-answer">
+                        <p>See the <a href="account-deletion.html">Account Deletion</a> page. In short: email us to
+                            have the authentication record removed, and clear the device data yourself from Settings →
+                            Data Management → Clear All Data, since we cannot reach it.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Subscription ================= -->
+            <section class="faq-category" id="cat-subscription">
+                <h2 class="faq-category-title">Subscription &amp; payments</h2>
+
+                <details class="faq-item" id="q-free">
+                    <summary>What do I get for free?</summary>
+                    <div class="faq-answer">
+                        <p>Trade journaling, core analytics and the essential charts. Some of the heavier analysis —
+                            advanced insights, detailed reports, Monte Carlo, certain charts — sits behind a
+                            subscription and is marked with a premium badge in the app.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-subscribe">
+                    <summary>How do I subscribe?</summary>
+                    <div class="faq-answer">
+                        <p>Through the Google Play Store, from Settings → Subscription or from any premium badge.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-cancel">
+                    <summary>How do I cancel?</summary>
+                    <div class="faq-answer">
+                        <p>In your Google Play account settings: Play Store → your profile → Payments &amp;
+                            subscriptions → Subscriptions → Trader Insight → Cancel. Cancel at least 24 hours before
+                            the renewal date to avoid being charged for the next period.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-refund">
+                    <summary>Can I get a refund?</summary>
+                    <div class="faq-answer">
+                        <p><strong>No. Subscription payments are final and non-refundable.</strong> We do not offer,
+                            process or entertain refund requests — not for an unused part of a billing period, not for
+                            a change of mind, and not against money lost trading.</p>
+                        <p>This is why the free tier exists. Journaling, core analytics and the essential charts cost
+                            nothing and are not time-limited, so you can find out whether the app suits how you trade
+                            before any money changes hands. Cancelling stops the next renewal; it does not refund the
+                            period you are in.</p>
+                        <p>Any statutory right you hold against Google Play as the seller is a matter between you and
+                            Google, decided under their policy — we are not a party to it and have no say in the
+                            outcome.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-expired">
+                    <summary>What happens to my data if my subscription lapses?</summary>
+                    <div class="faq-answer">
+                        <p>Nothing. It is on your device and stays there. You lose access to premium features, not to
+                            your trades.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Technical ================= -->
+            <section class="faq-category" id="cat-technical">
+                <h2 class="faq-category-title">Technical</h2>
+
+                <details class="faq-item" id="q-offline">
+                    <summary>Does it work offline?</summary>
+                    <div class="faq-answer">
+                        <p>Yes — everything except Google Drive backup and restore, sign-in, and subscription
+                            verification. Data is local and every calculation is on-device. When you lose connection
+                            the app shows a banner and carries on.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-currencies">
+                    <summary>Which currencies are supported?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>🇮🇳 INR (₹) — Indian Rupee, the default</li>
+                            <li>🇺🇸 USD ($) — US Dollar</li>
+                            <li>🇪🇺 EUR (€) — Euro</li>
+                            <li>🇬🇧 GBP (£) — UK Pound</li>
+                            <li>🇯🇵 JPY (¥) — Japanese Yen</li>
+                            <li>🇰🇷 KRW (₩) — South Korean Won</li>
+                            <li>🇹🇭 THB (฿) — Thai Baht</li>
+                        </ul>
+                        <p>Change it in Settings → General → Currency. It changes how amounts are displayed; it does
+                            not convert historic figures.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-appearance">
+                    <summary>What can I change about how it looks?</summary>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>Light, dark, or following the system</li>
+                            <li>Dark mode on a schedule, between times you set</li>
+                            <li>An accent colour of your choosing</li>
+                            <li>Which colours mean profit and loss — red-green is not readable for everyone</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-a11y">
+                    <summary>Does it work with a screen reader?</summary>
+                    <div class="faq-answer">
+                        <p>The parts that matter, yes. A chart drawn on a canvas carries no meaning for assistive
+                            technology, and reading its axis labels aloud is worse than silence because it sounds like
+                            content — so each chart carries a spoken summary of what it actually shows instead.</p>
+                        <p>The profit and loss colours can also be switched to a blue-and-orange pair that stays
+                            distinguishable under every common form of colour vision deficiency, and it applies
+                            everywhere at once rather than only in the obvious places.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-crash">
+                    <summary>What happens if the app crashes, or its data gets corrupted?</summary>
+                    <div class="faq-answer">
+                        <p>A screen that fails shows an error card rather than closing the app, so one broken chart does
+                            not cost you the session.</p>
+                        <p>If a local database file will not open — a bad shutdown, a full disk — it is set aside and
+                            rebuilt empty instead of taking the app down with it, and you are told that it happened rather
+                            than left to work out why a list looks short. That is a case where a Google Drive backup or an
+                            export is the only way back, which is the argument for keeping one.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-whats-new">
+                    <summary>How do I find out what changed in an update?</summary>
+                    <div class="faq-answer">
+                        <p>The app tells you. After an update it shows a release-notes screen covering everything you have
+                            not already seen — so someone updating from two versions back gets both, not just the latest.
+                            The Play Store caps its "what's new" note at 500 characters, which is nowhere near enough for a
+                            release like this one, so the full account lives in the app.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-bug">
+                    <summary>How do I report a bug or ask for a feature?</summary>
+                    <div class="faq-answer">
+                        <p>Email <a href="mailto:praveen.dev.mys@gmail.com" class="email-link">praveen.dev.mys@gmail.com</a>
+                            — a description of what you expected and what happened instead is worth a great deal. A
+                            Play Store review works too.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= Liability ================= -->
+            <section class="faq-category" id="cat-liability">
+                <h2 class="faq-category-title">Risk &amp; liability</h2>
+
+                <details class="faq-item" id="q-liable">
+                    <summary>Is the app responsible for my trading losses?</summary>
+                    <div class="faq-answer">
+                        <p>No. The app records and analyses decisions you made; it does not make them. Trading carries
+                            significant risk of loss, and you use the app entirely at your own risk. The full text is
+                            in the <a href="terms.html">Terms &amp; Conditions</a>.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-dispute">
+                    <summary>What if I have a dispute?</summary>
+                    <div class="faq-answer">
+                        <p>Write to <a href="mailto:praveen.dev.mys@gmail.com" class="email-link">praveen.dev.mys@gmail.com</a>
+                            first — most things turn out to be a misunderstanding about what a number means, and those
+                            are fixable. It is the single support channel, read by the person who builds the app.</p>
+                        <p>Beyond that: by using the app you accept the limitations of liability in the Terms, and
+                            disputes are subject to Indian jurisdiction.</p>
+                    </div>
+                </details>
+            </section>
+
         </div>
 
-        <!-- Data & Privacy -->
-        <div class="faq-category">
-            <div class="faq-category-title">Data &amp; Privacy</div>
+        <div class="no-results" id="faq-empty" hidden>
+            <strong>Nothing matches that.</strong>
+            <p>Try a shorter phrase, or email <a href="mailto:praveen.dev.mys@gmail.com"
+                    class="email-link">praveen.dev.mys@gmail.com</a> and ask.</p>
+        </div>
+    </main>
 
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Where is my data stored?</div>
-                <div class="faq-answer">All your data is stored locally on your device. We do not upload your trade
-                    data, journal entries, or analytics to any cloud server. Your data stays entirely on your phone.
-                </div>
+    <section class="cta-band">
+        <h2>Still curious?</h2>
+        <p>The app is the fastest way to find out whether it suits how you trade.</p>
+        <div class="hero-actions">
+            <a class="btn btn-play"
+                href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                rel="noopener">
+                <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                    <path fill="#00D2FF" d="M47 20c-9 6-15 17-15 32v408c0 15 6 26 15 32l231-236z" />
+                    <path fill="#FFCE00" d="M362 176l-84-48-58 60 58 60 84-48c19-11 19-13 0-24z" />
+                    <path fill="#00E676" d="M47 20c7-4 17-4 28 2l287 154-84 48-231-204z" />
+                    <path fill="#FF3D00" d="M47 492c7 4 17 4 28-2l287-154-84-48-231 204z" />
+                </svg>
+                <span class="play-lines">
+                    <span class="play-small">Get it on</span>
+                    <span class="play-big">Google Play</span>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-brand">
+                    <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                    Trader Insight
+                </a>
+                <p>A trade journal that keeps your trades on your own device and tells you the truth about your
+                    habits.</p>
             </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">What happens to my data if I uninstall the app?
-                </div>
-                <div class="faq-answer">If you uninstall the app, all locally stored data will be permanently deleted.
-                    We cannot recover it. We strongly recommend using the Export Data feature in Settings to regularly
-                    backup your data.</div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="index.html#whats-new">What's new</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a
+                            href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                            rel="noopener">Google Play</a></li>
+                </ul>
             </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Can you see my trades or portfolio?</div>
-                <div class="faq-answer">No. We have zero access to your trade data. Everything is stored locally on your
-                    device and never transmitted to our servers.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Is my data secure?</div>
-                <div class="faq-answer">Yes. Data is stored in encrypted local storage. Additionally, you can enable PIN
-                    lock and biometric authentication (fingerprint/face) in Settings for extra protection.</div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                    <li><a href="account-deletion.html">Account Deletion</a></li>
+                    <li><a href="mailto:praveen.dev.mys@gmail.com">Contact support</a></li>
+                </ul>
             </div>
         </div>
-
-        <!-- AI Insights & Analytics -->
-        <div class="faq-category">
-            <div class="faq-category-title">AI Insights &amp; Analytics</div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">How do AI Insights work?</div>
-                <div class="faq-answer">AI Insights analyze your past trade data using statistical models - including
-                    pattern recognition, Bayesian probability, association rule mining, Monte Carlo simulation, and
-                    regression analysis. All computations run locally on your device. No data is sent to any external AI
-                    service.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Should I trust the AI Insights for making trading
-                    decisions?</div>
-                <div class="faq-answer">No. AI Insights are for informational and educational purposes only. They are
-                    based on your historical data and statistical patterns, NOT predictions of future performance. Past
-                    results do not guarantee future outcomes. Always do your own research and exercise independent
-                    judgment.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">What is Monte Carlo simulation in the app?</div>
-                <div class="faq-answer">Monte Carlo simulation runs 1000 randomized projections of your future equity
-                    based on your historical trade performance. It shows probability of profit, potential drawdowns, and
-                    risk scenarios. This is a statistical tool for understanding possibilities, NOT a prediction.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">How many trades do I need for meaningful insights?
-                </div>
-                <div class="faq-answer">Different features require different minimums:
-                    - Basic analytics: 5+ trades
-                    - Monte Carlo simulation: 10+ closed trades
-                    - Association rule mining: 15+ trades
-                    - Regression analysis: 15+ trades
-                    More trades = more accurate and reliable insights.</div>
-            </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Trader Insight. All rights reserved.</span>
+            <span>Not a financial advisory service. Trading involves risk.</span>
         </div>
+    </footer>
 
-        <!-- Subscription & Payments -->
-        <div class="faq-category">
-            <div class="faq-category-title">Subscription &amp; Payments</div>
+    <button class="to-top" data-to-top type="button" aria-label="Back to top">↑</button>
 
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">What features are included in the free plan?</div>
-                <div class="faq-answer">The free plan includes basic trade journaling, core analytics, and essential
-                    charts. Premium features like advanced AI insights, detailed reports, and Monte Carlo simulation
-                    require an active subscription.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">How do I subscribe to premium?</div>
-                <div class="faq-answer">You can subscribe through the app via Google Play Store or Apple App Store. Go
-                    to Settings or look for the premium badge on locked features.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">How do I cancel my subscription?</div>
-                <div class="faq-answer">Subscriptions can be cancelled through your Google Play Store or Apple App Store
-                    account settings. Cancel at least 24 hours before your renewal date to avoid being charged for the
-                    next period.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Can I get a refund?</div>
-                <div class="faq-answer">Refund requests are handled by Google Play Store or Apple App Store as per their
-                    respective refund policies. We do not process refunds directly. Subscription fees are non-refundable
-                    for any financial losses you incur while trading.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Will my data be deleted if my subscription expires?
-                </div>
-                <div class="faq-answer">No. Your data remains on your device regardless of subscription status. You will
-                    lose access to premium features, but your data is safe.</div>
-            </div>
-        </div>
-
-        <!-- Liability & Risk -->
-        <div class="faq-category">
-            <div class="faq-category-title">Liability &amp; Risk Disclaimer</div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Is the app creator liable for my trading losses?
-                </div>
-                <div class="faq-answer">No. The App Creator, Founder, Company, and all associated parties are NOT liable
-                    for any financial losses, trading losses, capital losses, or any other losses you may incur. Trading
-                    involves significant risk. You use this app entirely at your own risk.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Can I sue the app if I lose money in trading?</div>
-                <div class="faq-answer">No. By using this app, you agree that the Company and its Founder are fully
-                    exonerated from all liability related to your trading decisions and outcomes. The app is a
-                    journaling tool, not a trading advisor. All disputes are subject to Indian jurisdiction.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">What if the analytics show wrong information?</div>
-                <div class="faq-answer">All analytics are based on data you enter into the app. Incorrect inputs will
-                    produce incorrect outputs. We are not responsible for any decisions made based on the app's
-                    analytical outputs. Always verify important calculations independently.</div>
-            </div>
-        </div>
-
-        <!-- Technical -->
-        <div class="faq-category">
-            <div class="faq-category-title">Technical</div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Which currencies does the app support?</div>
-                <div class="faq-answer">The app primarily uses Indian Rupee (INR/Rs). It is designed for Indian markets
-                    but can be used for trading in any market by manually entering trade data.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">Does the app work offline?</div>
-                <div class="faq-answer">Yes. Since all data is stored locally and all AI computations run on-device, the
-                    core features work completely offline. Internet is only needed for fetching live market data and
-                    subscription verification.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question" onclick="toggleFAQ(this)">How do I report a bug or request a feature?</div>
-                <div class="faq-answer">You can reach out through the app's support channels or leave a review on the
-                    Google Play Store / Apple App Store with your feedback.</div>
-            </div>
-        </div>
-
-        <div class="footer">
-            &copy; 2026 Trader Insight. All rights reserved.
-        </div>
-    </div>
-
-    <script>
-        function toggleFAQ(el) {
-            el.parentElement.classList.toggle('open');
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Trader Insight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A trade journal and analytics app for your phone. You record the trades you have taken and it works out what your performance, risk and discipline actually look like, across 36 charts, 23 analytics panels, a rule simulator, discipline scoring, PDF and tax reports, and Google Drive backup. It is not a trading platform, a broker, or a financial advisor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Trader Insight connect to my Demat or broker account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Trades get in by typing them, by importing a CSV, or by restoring a backup. The app can never place an order on your behalf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my trade data stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In encrypted local storage on your device. There is no account sync and no server-side copy. The one exception is Google Drive backup, which you switch on yourself and which writes to your own Google Drive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I import trades from a CSV file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, at trade level (one row per complete trade) or transaction level (one row per BUY or SELL). Recognised headers are matched automatically and anything left over is matched by you on a column-matching screen that shows a sample value from your own file. Duplicates are flagged before anything is written."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the rule simulator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It replays your closed trades as if you had followed a rule you did not, across eight what-if rules such as honouring your written stop, capping position size, or skipping trades carrying a behaviour tag. Where the record cannot say what would have happened, it returns a range and labels the result ambiguous rather than inventing a number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the tax report work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It sorts closed positions into long-term and short-term capital gains by holding period over the Indian April to March financial year, totals each, and exports as CSV for a chartered accountant. It is a working document, not tax advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Trader Insight work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, apart from Google Drive backup and restore, sign-in, and subscription verification. Data is local and every calculation runs on the device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Trader Insight a financial advisory service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every insight and statistic describes trades you have already made and none of it is a recommendation. Consult a SEBI-registered investment advisor before making financial decisions."
+          }
         }
+      ]
+    }
     </script>
+    <script src="site.js" defer></script>
 </body>
 
 </html>

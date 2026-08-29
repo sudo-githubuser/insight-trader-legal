@@ -4,210 +4,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account Deletion Policy - Trader Insight</title>
+    <title>Account Deletion — Trader Insight</title>
     <meta name="description"
-        content="Account Deletion Policy for Trader Insight. Learn how to request account deletion and what happens to your data.">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --bg: #ffffff;
-            --text: #1a1a2e;
-            --text-secondary: #555;
-            --border: #e0e0e0;
-        }
+        content="How to delete your Trader Insight account and your data: what you can clear yourself from the app, what we delete on request, and what stays in your own Google Drive.">
+    <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Trader Insight">
+    <meta property="og:title" content="Account Deletion — Trader Insight">
+    <meta property="og:image" content="app-icon.png">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="app-icon.png">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        .nav {
-            background: #1a1a2e;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-brand {
-            color: white;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .nav-links a.active {
-            color: white;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 2px;
-        }
-
-        .content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px 60px;
-        }
-
-        .content h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .last-updated {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-        }
-
-        .section {
-            margin-top: 28px;
-        }
-
-        .section h2 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
-
-        .section p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            white-space: pre-line;
-        }
-
-        .section ul {
-            font-size: 14px;
-            color: var(--text-secondary);
-            padding-left: 24px;
-            margin-top: 8px;
-        }
-
-        .section ul li {
-            margin-bottom: 8px;
-        }
-
-        .email-link {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .email-link:hover {
-            text-decoration: underline;
-        }
-
-        .highlight-box {
-            background: #f0f4ff;
-            border-left: 4px solid var(--primary);
-            padding: 16px 20px;
-            border-radius: 0 8px 8px 0;
-            margin-top: 16px;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .footer {
-            text-align: center;
-            padding: 24px;
-            font-size: 12px;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        @media (max-width: 600px) {
-            .content h1 {
-                font-size: 22px;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-        }
-    </style>
+    <!-- The same three families the app bundles: Space Grotesk for words,
+         Inter for reading, JetBrains Mono for figures. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('ti-theme');
+                if (t === 'light' || t === 'dark') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <nav class="nav">
-        <a href="index.html" class="nav-brand">Trader Insight</a>
-        <div class="nav-links">
-            <a href="terms.html">Terms</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="faq.html">FAQs</a>
-            <a href="account-deletion.html" class="active">Account Deletion</a>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                Trader Insight
+            </a>
+            <div class="nav-tools">
+                <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme">☾</button>
+                <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false"
+                    aria-controls="nav-links" aria-label="Menu">☰</button>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html#whats-new">What's new</a>
+                <a href="index.html#features">Features</a>
+                <a href="faq.html">FAQs</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="account-deletion.html" class="active" aria-current="page">Account Deletion</a>
+            </div>
         </div>
     </nav>
 
-    <div class="content">
-        <h1>Account Deletion Policy</h1>
-        <p class="last-updated">Last updated: March 2026</p>
+    <main id="main" class="prose-wrap doc">
+        <header class="page-head">
+            <span class="eyebrow">Your data</span>
+            <h1>Account deletion</h1>
+            <p class="last-updated">Last updated: August 2026</p>
+        </header>
 
-        <div class="section">
-            <h2>How to Request Account Deletion</h2>
-            <p>Users can request account deletion by emailing: <a href="mailto:praveen.dev.mys@gmail.com" class="email-link">praveen.dev.mys@gmail.com</a></p>
-
-            <div class="highlight-box">
-                Please include your registered email address in the request so we can locate and process your account.
-            </div>
+        <div class="callout callout-info">
+            <strong>Your trades are not on our servers, so deleting your account does not delete them.</strong> There
+            are three separate places data can sit — your device, your Google Drive, and our authentication records —
+            and each is cleared differently. This page covers all three.
         </div>
 
-        <div class="section">
-            <h2>What Happens Upon Receiving Your Request</h2>
+        <nav class="toc" aria-label="Contents">
+            <h2>Contents</h2>
+            <ol>
+                <li><a href="#s1">Where your data actually lives</a></li>
+                <li><a href="#s2">Deleting it yourself</a></li>
+                <li><a href="#s3">Requesting account deletion</a></li>
+                <li><a href="#s4">What happens after the request</a></li>
+                <li><a href="#s5">Active subscriptions</a></li>
+                <li><a href="#s6">Before you delete anything</a></li>
+            </ol>
+        </nav>
+
+        <section class="section-block" id="s1">
+            <h2>1. Where your data actually lives</h2>
             <ul>
-                <li>All account information including email and user data will be <strong>permanently deleted</strong>.</li>
-                <li>Subscription records may be retained as required by Google Play billing policies.</li>
-                <li>Data deletion will be completed within <strong>7 days</strong>.</li>
+                <li><strong>On your device</strong> — every trade, transaction, note, rule, book, strategy and setting.
+                    This is the bulk of it, and we have no access to it whatsoever. Only you can clear it.</li>
+                <li><strong>In your Google Drive</strong> — only if you turned on backup. The files are in a
+                    "TraderInsight" folder in your own Drive account, under your own Google login. Only you can delete
+                    them.</li>
+                <li><strong>On our side</strong> — your authentication record (email address and display name) if you
+                    signed in, and your subscription status. This is the only part that requires a request to us.</li>
             </ul>
-        </div>
+        </section>
 
-        <div class="section">
-            <h2>Active Subscriptions</h2>
-            <p>If you have an active subscription, please cancel it via <strong>Google Play</strong> before requesting deletion.</p>
+        <section class="section-block" id="s2">
+            <h2>2. Deleting it yourself</h2>
+            <p>Most of what you would want removed, you can remove without contacting anyone:</p>
+            <ul>
+                <li><strong>All local data</strong> — Settings → Data Management → Clear All Data</li>
+                <li><strong>Individual trades</strong> — delete from the trade list; an undo option appears briefly
+                    afterwards</li>
+                <li><strong>Google Drive backups</strong> — Settings → Backup &amp; Restore, delete each backup; or
+                    delete the "TraderInsight" folder directly from Drive</li>
+                <li><strong>Google Drive permission</strong> — revoke it from your
+                    <a href="https://myaccount.google.com/permissions" rel="noopener">Google account permissions
+                        page</a></li>
+                <li><strong>Sign out</strong> — Settings → Account → Sign Out</li>
+                <li><strong>Everything on the device at once</strong> — uninstall the app</li>
+            </ul>
+        </section>
 
-            <div class="highlight-box">
-                To cancel your subscription: Open Google Play Store → Menu → Subscriptions → Select Trader Insight → Cancel Subscription.
+        <section class="section-block" id="s3">
+            <h2>3. Requesting account deletion</h2>
+            <p>To have your authentication record and any server-side subscription data removed, email
+                <a href="mailto:praveen.dev.mys@gmail.com?subject=Account%20deletion%20request" class="email-link">praveen.dev.mys@gmail.com</a>
+                with the subject "Account deletion request".</p>
+            <div class="callout">
+                Send it <strong>from the email address you registered with</strong>, or name that address in the
+                message. Without it we cannot locate the account, and we will not delete an account on the say-so of
+                someone we cannot identify.
+            </div>
+        </section>
+
+        <section class="section-block" id="s4">
+            <h2>4. What happens after the request</h2>
+            <ul>
+                <li>Your account information — email address and display name — is <strong>permanently
+                        deleted</strong> from our authentication systems.</li>
+                <li>Deletion is completed within <strong>7 days</strong> of the request.</li>
+                <li>Subscription and billing records may be retained where Google Play billing policy or Indian tax law
+                    requires it. These contain no trading data.</li>
+                <li><strong>Local data on your device is not affected.</strong> We cannot reach it. Clear it yourself
+                    via Settings → Data Management → Clear All Data, or by uninstalling.</li>
+                <li><strong>Google Drive backups are not affected.</strong> They are in your Drive, not ours. Delete
+                    them yourself.</li>
+            </ul>
+        </section>
+
+        <section class="section-block" id="s5">
+            <h2>5. Active subscriptions</h2>
+            <p>Cancel any active subscription through Google Play <em>before</em> requesting deletion — deleting the
+                account does not cancel billing, and we cannot cancel it on your behalf.</p>
+            <p>Cancelling stops the next renewal. It does not refund the period already paid for: subscription
+                payments are final and non-refundable, and deleting your account does not change that. Access to
+                premium features continues until the period you have paid for runs out.</p>
+            <div class="callout">
+                Play Store → your profile picture → Payments &amp; subscriptions → Subscriptions → Trader Insight →
+                Cancel subscription.
+            </div>
+        </section>
+
+        <section class="section-block" id="s6">
+            <h2>6. Before you delete anything</h2>
+            <p>Clearing local data is immediate and irreversible, and we hold no copy to restore from. If there is any
+                chance you will want the history later — for a tax filing, or simply to see how far you have come —
+                export it first:</p>
+            <ul>
+                <li>Settings → Data Management → Export Data, for everything in one file</li>
+                <li>The trades screen → export to CSV, for the trades alone</li>
+                <li>Settings → Reports → Tax Reports → export CSV, for a financial year you may still need to file</li>
+            </ul>
+            <p>An export lives outside the app, so it survives both uninstalling and account deletion.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-brand">
+                    <img class="nav-mark" src="app-icon.png" alt="" width="28" height="28" decoding="async">
+                    Trader Insight
+                </a>
+                <p>A trade journal that keeps your trades on your own device and tells you the truth about your
+                    habits.</p>
+                <a class="btn btn-play btn-sm"
+                    href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                    rel="noopener">
+                    <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                        <path fill="#00D2FF" d="M47 20c-9 6-15 17-15 32v408c0 15 6 26 15 32l231-236z" />
+                        <path fill="#FFCE00" d="M362 176l-84-48-58 60 58 60 84-48c19-11 19-13 0-24z" />
+                        <path fill="#00E676" d="M47 20c7-4 17-4 28 2l287 154-84 48-231-204z" />
+                        <path fill="#FF3D00" d="M47 492c7 4 17 4 28-2l287-154-84-48-231 204z" />
+                    </svg>
+                    <span class="play-lines">
+                        <span class="play-small">Get it on</span>
+                        <span class="play-big">Google Play</span>
+                    </span>
+                </a>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="index.html#whats-new">What's new</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a
+                            href="https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding"
+                            rel="noopener">Google Play</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                    <li><a href="account-deletion.html">Account Deletion</a></li>
+                    <li><a href="mailto:praveen.dev.mys@gmail.com">Contact support</a></li>
+                </ul>
             </div>
         </div>
-
-        <div class="footer">
-            &copy; 2026 Trader Insight. All rights reserved.
+        <div class="footer-bottom">
+            <span>&copy; 2026 Trader Insight. All rights reserved.</span>
+            <span>Not a financial advisory service. Trading involves risk.</span>
         </div>
-    </div>
+    </footer>
+
+    <button class="to-top" data-to-top type="button" aria-label="Back to top">↑</button>
+    <script src="site.js" defer></script>
 </body>
 
 </html>
