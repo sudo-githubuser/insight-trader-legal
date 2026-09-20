@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQs — Trader Insight</title>
     <meta name="description"
-        content="Answers about Trader Insight: trade journaling, trading books, risk limits, the rule simulator, analytics, CSV import, Google Drive backup, LTCG/STCG tax reports, the no-refund subscription policy and privacy.">
+        content="Answers about Trader Insight: trade journaling, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, CSV import, Google Drive backup, LTCG/STCG tax reports, the no-refund subscription policy and privacy.">
     <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
@@ -134,6 +134,30 @@
                     <div class="faq-answer">
                         <p>No. It is a record of what you did, not a market terminal. Open positions are valued from
                             the numbers you enter.</p>
+                        <p>What it does show, on a stock or ETF trade, is Trendlyne's end-of-day scores for the
+                            company and its SWOT &mdash; see <a href="#q-stock-scores">the next question</a>. Those
+                            are a reading of the company, not a price.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-stock-scores">
+                    <summary>What are the stock scores and the SWOT on a trade?</summary>
+                    <div class="faq-answer">
+                        <p>Open a stock or ETF trade and, under the trade's own cards, there is one about the
+                            company: three scores out of 100 &mdash; <strong>Quality</strong> (financial health),
+                            <strong>Valuation</strong> (how the price compares with earnings and book value) and
+                            <strong>Technicals</strong> (price momentum) &mdash; with a one-line verdict, and a
+                            <strong>SWOT</strong>: the company's strengths, weaknesses, opportunities and threats as
+                            a list, one side at a time.</p>
+                        <p>They come from <a href="https://trendlyne.com" rel="noopener">Trendlyne</a>, which
+                            computes them at the end of each trading day. The app fetches them once a day per
+                            stock, keeps the copy on your phone, and draws them in its own style. Tap the info
+                            button on the card for what each score measures and where Trendlyne draws its
+                            good and weak lines.</p>
+                        <p>Two things to be clear about. They are context about the company, not about your trade,
+                            and they are not a recommendation &mdash; we do not produce or check them, and they can
+                            be late, wrong or missing. And Trendlyne covers Indian listings: a foreign share, a
+                            derivative or a mutual fund simply shows no card.</p>
                     </div>
                 </details>
 
@@ -860,10 +884,26 @@
                 <details class="faq-item" id="q-where-stored">
                     <summary>Where is my data stored?</summary>
                     <div class="faq-answer">
-                        <p>In encrypted local storage on your device. Trades, notes, rules, books, settings and
-                            analytics never leave it — there is no account sync and no server-side copy.</p>
+                        <p>In the app's private storage on your device, which Android keeps apart from other apps
+                            and, on current versions, encrypts at rest with the rest of the phone. Trades, notes,
+                            rules, books, settings and analytics never leave it — there is no account sync and no
+                            server-side copy.</p>
                         <p>The one exception is Google Drive backup, which you switch on yourself and which writes to
                             your own Drive.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-trendlyne">
+                    <summary>What does Trendlyne receive when I open a trade?</summary>
+                    <div class="faq-answer">
+                        <p>The stock's symbol, and the ordinary details of any web request, such as your IP address.
+                            That is all. It does not receive your trade &mdash; not the price, the quantity, the
+                            dates, or whether it was a buy or a sell &mdash; and it does not receive your name or
+                            email.</p>
+                        <p>The request is made once a day per stock and the answer is kept on your phone, so the
+                            same stock is not asked about again that day. Trendlyne's own privacy policy covers
+                            what it does with a request; ours, in <a href="privacy.html#stock-scores">the privacy
+                            policy</a>, says exactly what is sent.</p>
                     </div>
                 </details>
 
@@ -969,9 +1009,10 @@
                 <details class="faq-item" id="q-offline">
                     <summary>Does it work offline?</summary>
                     <div class="faq-answer">
-                        <p>Yes — everything except Google Drive backup and restore, sign-in, and subscription
-                            verification. Data is local and every calculation is on-device. When you lose connection
-                            the app shows a banner and carries on.</p>
+                        <p>Yes — everything except Google Drive backup and restore, sign-in, subscription
+                            verification, and fetching a stock's Trendlyne scores. Data is local and every
+                            calculation is on-device. When you lose connection the app shows a banner and carries
+                            on; a stock's scores show the last copy fetched, with its date.</p>
                     </div>
                 </details>
 
