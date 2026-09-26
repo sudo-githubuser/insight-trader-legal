@@ -65,13 +65,13 @@
         <header class="page-head">
             <span class="eyebrow">Your data</span>
             <h1>Account deletion</h1>
-            <p class="last-updated">Last updated: August 2026</p>
+            <p class="last-updated">Last updated: 26 September 2026</p>
         </header>
 
         <div class="callout callout-info">
             <strong>Your trades are not on our servers, so deleting your account does not delete them.</strong> There
-            are three separate places data can sit — your device, your Google Drive, and our authentication records —
-            and each is cleared differently. This page covers all three.
+            are four separate places data can sit — your device, your Google Drive, your phone's own backup, and our
+            authentication records — and each is cleared differently. This page covers all four.
         </div>
 
         <nav class="toc" aria-label="Contents">
@@ -89,11 +89,17 @@
         <section class="section-block" id="s1">
             <h2>1. Where your data actually lives</h2>
             <ul>
-                <li><strong>On your device</strong> — every trade, transaction, note, rule, book, strategy and setting.
-                    This is the bulk of it, and we have no access to it whatsoever. Only you can clear it.</li>
+                <li><strong>On your device</strong> — every trade, transaction, dividend, split, deposit and
+                    withdrawal, note, rule, book, strategy and setting, and the copies of the journal kept before a
+                    restore. This is the bulk of it, and we have no access to it whatsoever. Only you can clear it.</li>
                 <li><strong>In your Google Drive</strong> — only if you turned on backup. The files are in a
-                    "TraderInsight" folder in your own Drive account, under your own Google login. Only you can delete
-                    them.</li>
+                    "TraderInsight" folder in your own Drive account, under your own Google login. The app moves its
+                    own older automatic backups to Drive's bin as it makes new ones; apart from that, only you can
+                    delete them.</li>
+                <li><strong>In your phone's own backup</strong> — only if Android backup is switched on in your
+                    phone's settings. Android includes the app's data, but not the app PIN, in the backup it keeps
+                    under your Google account. That backup is Google's, managed from your phone and your Google
+                    account, and we cannot reach it.</li>
                 <li><strong>On our side</strong> — your authentication record (email address and display name) if you
                     signed in, and your subscription status. This is the only part that requires a request to us.</li>
             </ul>
@@ -103,16 +109,20 @@
             <h2>2. Deleting it yourself</h2>
             <p>Most of what you would want removed, you can remove without contacting anyone:</p>
             <ul>
-                <li><strong>All local data</strong> — Settings → Data Management → Clear All Data</li>
+                <li><strong>Your journal</strong> — Settings → Your data → Delete everything. It deletes every
+                    trade, buy and sell, dividend, split and bonus, every deposit and withdrawal, and the copies kept
+                    before a restore, so it cannot be undone from inside the app. Your books, capital, rules and
+                    settings stay.</li>
                 <li><strong>Individual trades</strong> — delete from the trade list; an undo option appears briefly
                     afterwards</li>
-                <li><strong>Google Drive backups</strong> — Settings → Backup &amp; Restore, delete each backup; or
-                    delete the "TraderInsight" folder directly from Drive</li>
+                <li><strong>Google Drive backups</strong> — Settings → Your data → Back up and restore, delete each
+                    backup; or delete the "TraderInsight" folder directly from Drive</li>
                 <li><strong>Google Drive permission</strong> — revoke it from your
                     <a href="https://myaccount.google.com/permissions" rel="noopener">Google account permissions
                         page</a></li>
-                <li><strong>Sign out</strong> — Settings → Account → Sign Out</li>
-                <li><strong>Everything on the device at once</strong> — uninstall the app</li>
+                <li><strong>Sign out</strong> — Settings → You → Sign out</li>
+                <li><strong>Everything on the device at once</strong> — clear the app's storage in your phone's
+                    settings, or uninstall the app</li>
             </ul>
         </section>
 
@@ -137,7 +147,7 @@
                 <li>Subscription and billing records may be retained where Google Play billing policy or Indian tax law
                     requires it. These contain no trading data.</li>
                 <li><strong>Local data on your device is not affected.</strong> We cannot reach it. Clear it yourself
-                    via Settings → Data Management → Clear All Data, or by uninstalling.</li>
+                    via Settings → Your data → Delete everything, or by uninstalling.</li>
                 <li><strong>Google Drive backups are not affected.</strong> They are in your Drive, not ours. Delete
                     them yourself.</li>
             </ul>
@@ -162,7 +172,7 @@
                 chance you will want the history later — for a tax filing, or simply to see how far you have come —
                 export it first:</p>
             <ul>
-                <li>Settings → Data Management → Export Data, for everything in one file</li>
+                <li>Settings → Your data → Export a copy, for everything in one file</li>
                 <li>The trades screen → export to CSV, for the trades alone</li>
                 <li>Settings → Reports → Tax Reports → export CSV, for a financial year you may still need to file</li>
             </ul>

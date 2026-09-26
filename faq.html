@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQs — Trader Insight</title>
     <meta name="description"
-        content="Answers about Trader Insight: trade journaling, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, CSV import, Google Drive backup, LTCG/STCG tax reports, the no-refund subscription policy and privacy.">
+        content="Answers about Trader Insight: trade journaling, splits, bonuses and dividends, F&amp;O contracts, deposits and withdrawals, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, CSV import and undo, Google Drive backup and restore, tax for the whole year, the app lock, the no-refund subscription policy and privacy.">
     <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
@@ -95,7 +95,7 @@
                     <div class="faq-answer">
                         <p>A trade journal and analytics app for your phone. You record the trades you have taken, and
                             it works out what your performance, your risk and your discipline actually look like —
-                            across 36 charts, 23 analytics panels, a rule simulator, discipline scoring, PDF and tax
+                            across 36 charts, 24 analytics panels, a rule simulator, discipline scoring, PDF and tax
                             reports, and Google Drive backup.</p>
                         <p>It is <strong>not</strong> a trading platform, a broker, or a financial advisor.</p>
                     </div>
@@ -167,9 +167,12 @@
                         <ul>
                             <li><strong>Stocks</strong> — with NSE/BSE symbol auto-complete</li>
                             <li><strong>ETFs</strong></li>
-                            <li><strong>Futures</strong> — with lots and lot size</li>
-                            <li><strong>Options</strong> — with lots, lot size and exit lots</li>
-                            <li><strong>Mutual funds</strong> — with units and NAV on both sides</li>
+                            <li><strong>Futures</strong> — with lots and lot size, and optionally the contract's
+                                expiry</li>
+                            <li><strong>Options</strong> — with lots, lot size and exit lots, and optionally the
+                                contract: call or put, expiry and strike</li>
+                            <li><strong>Mutual funds</strong> — with units and NAV on both sides, and whether it is an
+                                equity or a debt fund, which decides its tax</li>
                         </ul>
                         <p>Any position can additionally be marked as <strong>MTF</strong> (margin trade funding),
                             which turns on interest-rate tracking with slab-wise rates and a separate set of MTF
@@ -225,8 +228,8 @@
                     <summary>I cannot find a setting.</summary>
                     <div class="faq-answer">
                         <p>Use the search icon at the top of the Settings screen. It searches by what a setting does
-                            rather than what its card is called — "fingerprint" and "pin" both find App Lock, "stcg"
-                            finds Tax Reports, "drive" finds Backup &amp; Restore.</p>
+                            rather than what its card is called — "fingerprint" and "pin" both find the app lock,
+                            "stcg" finds Tax reports, "drive" finds Back up and restore.</p>
                     </div>
                 </details>
             </section>
@@ -239,7 +242,7 @@
                     <summary>What can I record against a trade?</summary>
                     <div class="faq-answer">
                         <ul>
-                            <li>Symbol, asset type, direction, entry and exit dates and prices, quantity</li>
+                            <li>Symbol, asset type, entry and exit dates, times and prices, quantity</li>
                             <li>Fees, applied from a reusable fee template</li>
                             <li>Strategy and free-form tags</li>
                             <li>Sentiment at entry and exit — calm, confident, fear, FOMO, greedy, uncertain</li>
@@ -251,10 +254,23 @@
                             <li>Behavioural quick tags: #revenge, #fomo, #planned, #news, #earnings</li>
                             <li>Screenshots of the chart or setup</li>
                             <li>Your trading-rule checklist for that trade</li>
-                            <li>Futures/options: lots, lot size, exit lots · Mutual funds: units and NAV · MTF:
-                                leverage and interest rate</li>
+                            <li>Futures/options: lots, lot size, exit lots and the contract · Mutual funds: units,
+                                NAV and fund type · MTF: leverage and interest rate</li>
                             <li>Which book the trade belongs to</li>
+                            <li>Against a holding, once it is saved: dividends, splits and bonuses</li>
                         </ul>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-edit-trade">
+                    <summary>Can I change a trade after saving it?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. The pencil at the top of a trade's screen edits its own details — symbol, asset and
+                            fund type, book, strategy, tags, notes, exit reason, mood and screenshots — and
+                            <strong>Edit notes</strong> goes straight to the notes. Only what you changed is saved,
+                            and leaving with changes unsaved asks first.</p>
+                        <p>Prices, quantities, dates and fees belong to the buys and sales. Correct one from its row
+                            in the trade's transactions, and the trade's figures follow.</p>
                     </div>
                 </details>
 
@@ -264,6 +280,70 @@
                         <p>It lets one position hold many buys and sells. Bought in three tranches and sold in two?
                             Record all five. The app derives the weighted average entry and exit, the total fees, the
                             quantity still open, and a timeline of what happened when.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-times">
+                    <summary>Why does a buy or a sale have a time?</summary>
+                    <div class="faq-answer">
+                        <p>So a position is never sold before it was bought. Add Trade, the close screen and the
+                            screens for correcting a buy or a sale have a <strong>Time</strong> beside the date. Leave
+                            it, and a day you pick is taken as 09:15 for a buy and 15:30 for a sale — the market's open
+                            and close — while today means now. Moving a buy or sale to another day keeps its time.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-redate">
+                    <summary>Why can't I move a sale earlier, or delete a buy?</summary>
+                    <div class="faq-answer">
+                        <p>Because a sale would then be selling shares you did not hold yet. The app replays the
+                            position in date order and refuses a change — to a date, a quantity, or a delete — only
+                            when it would leave a sale short, and it names that sale. Move or shrink that sale first,
+                            or date the buy earlier.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-close-all">
+                    <summary>Closing with "All of it" left a tiny amount open.</summary>
+                    <div class="faq-answer">
+                        <p>Not any more. "All of it" sells exactly what is held, so a fund bought in fractions of a
+                            unit, or an F&amp;O position that is not a whole number of lots, closes cleanly. A
+                            leftover smaller than the last decimal the app shows counts as nothing.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-splits">
+                    <summary>How do I record a split or a bonus?</summary>
+                    <div class="faq-answer">
+                        <p>Open the trade and choose <strong>Record a split or bonus</strong> under its
+                            transactions. A split restates every buy and sale before the ex-date — more shares at a
+                            lower price, the same money — so your result and tax lots do not change. A bonus is added
+                            as a buy at nil cost on the ex-date, the way tax treats bonus shares.</p>
+                        <p>Only the latest one on a position can be undone, and not a bonus whose shares have been
+                            sold since.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-dividends">
+                    <summary>How do I record a dividend?</summary>
+                    <div class="faq-answer">
+                        <p>Open the trade and choose <strong>Record a dividend</strong>: the amount before tax, any
+                            tax deducted at source, the day it was paid, and a note. The trade lists its dividends
+                            with what the position has made including them, and the tax report counts them as income
+                            at your slab rate, apart from the tax on your gains.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-fno-contract">
+                    <summary>How do I log an F&amp;O contract, and what happens at expiry?</summary>
+                    <div class="faq-answer">
+                        <p>On Add Trade, choose F&amp;O and fill in the <strong>Contract</strong> part: future, call
+                            or put, the expiry, and the strike for an option. The position is then named after the
+                            contract, such as <code>NIFTY 25 NOV 24500 CE</code>, and another strike or expiry is a
+                            separate position.</p>
+                        <p>A contract still open after its expiry is tagged on the Trades list, and an option can be
+                            closed at 0 from its trade screen. Turn on <strong>F&amp;O expiry alerts</strong> in
+                            Settings for a reminder the morning before.</p>
                     </div>
                 </details>
 
@@ -312,8 +392,8 @@
                     <div class="faq-answer">
                         <p>Deleting a trade, a transaction or a group shows an undo option for a few seconds
                             afterwards. Take it and nothing is lost.</p>
-                        <p>Once that window closes the deletion is final on the device — but a Google Drive backup or a
-                            JSON export from before it still has the record.</p>
+                        <p>Once that window closes the deletion is final on the device — but a Google Drive backup or an
+                            exported copy from before it still has the record.</p>
                     </div>
                 </details>
 
@@ -335,9 +415,15 @@
                 <details class="faq-item" id="q-filters">
                     <summary>What can I filter my trades by?</summary>
                     <div class="faq-answer">
-                        <p>Date range, asset type, strategy, book, P&amp;L range, sentiment, quick tags, financial
-                            year, and a text search on the symbol. Filters combine, so you can ask for "F&amp;O trades
-                            in the swing book, tagged #fomo, that lost money last quarter".</p>
+                        <p>Date range, asset type, strategy, book, big wins and losses, sentiment, quick tags,
+                            financial year, and a text search on the symbol. Filters combine, so you can ask for
+                            "F&amp;O trades in the swing book, tagged #fomo, that lost more than 1R last quarter".</p>
+                        <p>Big wins and losses are measured in R, against the risk you took to your stop: won 2R or
+                            more, or lost more than 1R — the same whatever your currency or account size. A trade
+                            with no stop has no R, so it is never a big one. A position filed under two strategies
+                            matches either.</p>
+                        <p>The period, the asset and the book are shared: choose them on Home, Analytics, Charts or
+                            Trades and the other three follow, and they are kept between launches.</p>
                         <p>Your notes are searchable separately, and results show the line that matched.</p>
                     </div>
                 </details>
@@ -386,6 +472,20 @@
                             whatever happened to be traded.</p>
                         <p>If you have not entered a capital figure, the app says so rather than showing a zero — an
                             unknown is not the same as nothing.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-cash-flows">
+                    <summary>How do I record money I add to or take out of my account?</summary>
+                    <div class="faq-answer">
+                        <p>Use <strong>Money in and out</strong>, under Capital and tax or in Settings → Your book.
+                            Each deposit or withdrawal has a day, an amount, and the book it went into — or the whole
+                            account. The year's capital is what the account started the year with, and each deposit
+                            or withdrawal changes it from its own day.</p>
+                        <p>Returns are then time-weighted: the year is cut at each deposit and withdrawal and the
+                            pieces chained, so money added part-way neither inflates nor dilutes the return, and money
+                            taken out is not counted as a fall. With nothing recorded, every figure is what it was.
+                            Suggested position sizes use your capital plus deposits to date, not your profit.</p>
                     </div>
                 </details>
             </section>
@@ -609,12 +709,13 @@
                 <details class="faq-item" id="q-widgets">
                     <summary>What analytics panels are there?</summary>
                     <div class="faq-answer">
-                        <p>23, across four tabs.</p>
-                        <p><strong>Overview</strong> — four:</p>
+                        <p>24, across four tabs.</p>
+                        <p><strong>Overview</strong> — five:</p>
                         <ul>
                             <li>Expectancy and win rate</li>
                             <li>Profit factor, win-to-loss, holding period and what it all cost</li>
                             <li>Month by month, with the best and worst of them</li>
+                            <li>Open positions by score — Trendlyne's scores across everything you hold</li>
                             <li>Best and worst trades</li>
                         </ul>
                         <p><strong>Risk</strong> — five:</p>
@@ -647,6 +748,21 @@
                         </ul>
                         <p>The Live Risk tab is separate again, and covers everything currently
                             open.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-wins">
+                    <summary>How is a trade counted as a win?</summary>
+                    <div class="faq-answer">
+                        <p>By what its sales in the chosen period made. A position sold in parts is still one trade,
+                            won or lost by the sum of those sales, so wins and losses add up to the P&amp;L shown
+                            beside them. A part-sold holding that is still open counts; one sold across two years
+                            counts in each. Best and worst trade, hold time and streaks are still of finished
+                            trades.</p>
+                        <p>Drawdown is measured against your account — the year's capital plus what had been made by
+                            the high — so it reads as a percentage once that capital is set, and as an amount until
+                            then. MTF interest is charged night by night on what was actually borrowed, so a buy
+                            added later is not charged from the first day.</p>
                     </div>
                 </details>
 
@@ -727,6 +843,29 @@
                         <p>Duplicates against trades you already have are flagged before anything is written, and
                             the column mapping you settled on is remembered - so the next statement from the same
                             broker imports without being taught the file format again.</p>
+                        <p>Both shapes can be used on the same journal. Dates are read the way brokers write them —
+                            <code>5/4/2024</code>, <code>15-Apr-2024</code> or <code>2024-04-15 09:20</code>, with the
+                            time kept — and optional columns carry exit fees, the high and low, and a fund type.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-import-undo">
+                    <summary>Can I undo an import?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, the last one. The import screen offers <strong>Undo this import</strong>: a position
+                            the import started is deleted, and one it added to is rebuilt from what is left. If you
+                            have since sold shares that only the import brought in, nothing is undone and that sale is
+                            named, so you can deal with it first.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-import-failed">
+                    <summary>Some rows did not import. What now?</summary>
+                    <div class="faq-answer">
+                        <p>Each one is listed with the reason, and the rest of the file still comes in. <strong>Save
+                            these rows to fix</strong> writes them to a file with your own columns, plus an
+                            <code>import_problem</code> column saying what was wrong; correct the rows and import the
+                            file as it is.</p>
                     </div>
                 </details>
 
@@ -768,13 +907,30 @@
                             behind.</p>
                         <p>The files go straight from your phone to your Drive. They never pass through any server of
                             ours, and we cannot read them.</p>
+                        <p>Automatic backups tidy up after themselves: after each one the app keeps the ten newest
+                            and one from each of the last twelve weeks, and moves the rest to your Drive's bin, where
+                            Google keeps them for 30 days. A backup you take yourself is never touched. Home shows a
+                            line when the last automatic backup failed, or the last backup is a week old or more.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-restore">
+                    <summary>What happens when I restore a backup?</summary>
+                    <div class="faq-answer">
+                        <p>The app asks first: <strong>add what is missing</strong>, which leaves everything already
+                            on the phone as it is, or <strong>replace everything</strong> with the backup. Either way
+                            it keeps a copy of the journal as it was, on the phone, and Settings → Your data offers
+                            <strong>Undo the last restore</strong> to put it back.</p>
+                        <p>A restore from Drive and a restore from a file work the same way, and bring back your
+                            books, capital, risk limits, rules, deposits and withdrawals, dividends and splits along
+                            with the trades.</p>
                     </div>
                 </details>
 
                 <details class="faq-item" id="q-drive-scopes">
                     <summary>Backup says it does not have permission. What do I do?</summary>
                     <div class="faq-answer">
-                        <p>Reconnect Drive from Settings → Backup &amp; Restore, and when Google asks for access,
+                        <p>Reconnect Drive from Settings → Your data → Back up and restore, and when Google asks for access,
                             allow it. The app requests only <code>drive.file</code> — permission to read and write
                             the files it creates itself, and nothing else in your Drive.</p>
                         <p>Signing in on its own does not grant Drive access; that is a second, separate consent, and
@@ -786,8 +942,9 @@
                     <summary>How do I get my data out?</summary>
                     <div class="faq-answer">
                         <ul>
-                            <li><strong>Export Data</strong> in Settings writes everything — trades, transactions and
-                                settings — to a file</li>
+                            <li><strong>Export a copy</strong>, in Settings → Your data, writes everything — trades,
+                                transactions, screenshots and settings — to one file, which Restore from a file reads
+                                back</li>
                             <li><strong>CSV export</strong> from the trades screen, for all trades or just a selection
                             </li>
                             <li><strong>Tax CSV</strong> from the tax report, formatted for a CA</li>
@@ -802,6 +959,9 @@
                         <p>It is gone. Everything lives on the device, so uninstalling deletes it and we cannot
                             recover it for you — we never had a copy. Back up to Drive or export before you uninstall,
                             change phone, or factory reset.</p>
+                        <p>If your phone's own Android backup is switched on, it may hold a copy too, under your
+                            Google account — but that is Google's backup of your phone, not ours, and not something to
+                            rely on in place of your own.</p>
                     </div>
                 </details>
 
@@ -810,6 +970,9 @@
                     <div class="faq-answer">
                         <p>Back up to Google Drive on the old phone, install the app on the new one, sign in with the
                             same Google account, and restore from the backup screen.</p>
+                        <p>If Android's own phone-to-phone transfer or backup carries the app across instead, the
+                            journal comes with it but the app PIN does not — it is locked to the old phone — so the
+                            lock lets you in to set a new one.</p>
                     </div>
                 </details>
             </section>
@@ -830,29 +993,59 @@
                             <li><strong>Tax reports</strong> — long-term and short-term capital gains, exportable as
                                 CSV</li>
                         </ul>
-                        <p>Both are under Settings → Reports.</p>
+                        <p>Both are under Settings → Reports. The PDF is set in your own currency's symbol and is
+                            built on the phone, with no connection needed.</p>
                     </div>
                 </details>
 
                 <details class="faq-item" id="q-tax-report">
                     <summary>How does the tax report work?</summary>
                     <div class="faq-answer">
-                        <p>It sorts your closed positions into long-term and short-term capital gains by holding
-                            period, over the Indian April–March financial year, and totals each. Where you bought a
-                            symbol in several batches and sold part of it, the sale is matched against your lots
-                            first-in-first-out, so a partial exit is not treated as though it all came from one
-                            purchase.</p>
-                        <p>Rates are configurable per financial year in Settings, and the whole thing exports as CSV
-                            for your chartered accountant.</p>
+                        <p>It works out the whole Indian April–March financial year at once, in the order the return
+                            follows. Gains and losses are set off within each head, a futures and options loss goes
+                            against capital gains, losses from earlier years come next, and then the ₹1.25 lakh
+                            exemption on long-term equity gains comes off.</p>
+                        <p>Shares bought and sold on the same day are speculative income at your slab rate, and their
+                            losses only offset speculative gains. Where you bought a symbol in several batches and
+                            sold part of it, the sale is matched against your lots first-in-first-out, each lot
+                            carrying its own buy's fees, so a partial exit is not treated as though it all came from
+                            one purchase.</p>
+                        <p>Stocks, ETFs, mutual funds and futures and options are all covered, with dividends shown as
+                            income at your slab rate, apart from the tax on gains. Home shows the share of the year's
+                            tax that falls in what you are looking at; Capital and tax and the tax report show the
+                            working line by line. Rates are set per financial year, and the report exports as CSV for
+                            your chartered accountant. It is offered when your currency is the rupee.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-bf-losses">
+                    <summary>Where do losses brought forward come from?</summary>
+                    <div class="faq-answer">
+                        <p>From the journal's own earlier years: up to eight years back for most losses, four for
+                            same-day trading losses. If your journal does not go back that far, or your return says
+                            otherwise, type the figures from your return into the tax report and they are used
+                            instead. The report says which it is using.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-fund-tax">
+                    <summary>How are mutual funds taxed?</summary>
+                    <div class="faq-answer">
+                        <p>By the fund type set on the trade. An equity fund is long term after a year, like shares.
+                            A debt fund bought on or after 1 April 2023 is taxed at your slab rate however long it is
+                            held; one bought earlier is long term after two years. Set the type on Add Trade, change
+                            it from the trade's screen, or import it with a <code>fund_type</code> column. Funds saved
+                            before the type existed read as equity.</p>
                     </div>
                 </details>
 
                 <details class="faq-item" id="q-tax-advice">
                     <summary>Can I file directly from the report?</summary>
                     <div class="faq-answer">
-                        <p>No, and you should not treat it as tax advice. It is a working document to hand to whoever
-                            files for you. Your own situation — carry-forward losses, F&amp;O treated as business
-                            income, exemptions, set-offs — is between you and your accountant.</p>
+                        <p>No, and you should not treat it as tax advice. It works through the set-offs, the
+                            exemption and the losses carried forward as we understand the rules, but it only knows
+                            what is in your journal — not your salary, your other income, or a year you never
+                            recorded. It is a working document to hand to whoever files for you.</p>
                     </div>
                 </details>
 
@@ -872,7 +1065,9 @@
                     <div class="faq-answer">
                         <p>An optional notification shortly before one of your holdings crosses from short-term into
                             long-term, so that the tax consequence of selling is something you know in advance rather
-                            than discover at filing time. Turn it on or off in Settings.</p>
+                            than discover at filing time. Debt funds that can never turn long term are left out. Turn
+                            it on or off in Settings, beside the F&amp;O expiry alert, which reminds you the morning
+                            before a contract you hold expires.</p>
                     </div>
                 </details>
             </section>
@@ -888,8 +1083,10 @@
                             and, on current versions, encrypts at rest with the rest of the phone. Trades, notes,
                             rules, books, settings and analytics never leave it — there is no account sync and no
                             server-side copy.</p>
-                        <p>The one exception is Google Drive backup, which you switch on yourself and which writes to
-                            your own Drive.</p>
+                        <p>The exceptions are Google Drive backup, which you switch on yourself and which writes to
+                            your own Drive, and your phone's own Android backup, if you have that switched on: Android
+                            includes the app's data in it, as it does for most apps, under your Google account. The app
+                            PIN is left out of it.</p>
                     </div>
                 </details>
 
@@ -920,12 +1117,27 @@
                     <summary>How is the app itself secured?</summary>
                     <div class="faq-answer">
                         <ul>
-                            <li>Encrypted local storage</li>
-                            <li>PIN lock for opening the app</li>
+                            <li>A PIN lock for opening the app, stored only as a salted hash — never as typed</li>
                             <li>Fingerprint or face unlock</li>
                             <li>A configurable auto-lock delay</li>
+                            <li>While the lock is on, the app's screens are kept out of screenshots and the
+                                recent-apps view</li>
+                            <li>A wait after too many wrong guesses that changing the phone's clock does not
+                                shorten</li>
                         </ul>
-                        <p>All under Settings → Security.</p>
+                        <p>All under Settings → Locking the app. Your data itself sits in the app's private storage,
+                            which current Android versions encrypt at rest with the rest of the phone; the app does not
+                            add a second layer of encryption on top of that.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-forgot-pin">
+                    <summary>I forgot my app PIN. What now?</summary>
+                    <div class="faq-answer">
+                        <p>Tap <strong>Forgot PIN</strong> on the lock screen. If you signed in with an email address,
+                            confirm with its password — there is a reset link if that is forgotten too. If you signed
+                            in with Google, or never signed in, confirm with your phone's own screen lock. Then choose
+                            a new PIN. Nothing in the journal is deleted.</p>
                     </div>
                 </details>
 
@@ -934,7 +1146,18 @@
                     <div class="faq-answer">
                         <p>Yes. One tap on the dashboard masks every amount on it, and the setting is remembered, so the
                             app opens the way you left it. Useful on a train, or when handing your phone to someone to
-                            look at a chart without also handing them your account size.</p>
+                            look at a chart without also handing them your account size. The home-screen widget goes
+                            blank while it is on.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-home-widget">
+                    <summary>What does the home-screen widget show, and who can see it?</summary>
+                    <div class="faq-answer">
+                        <p>Today's realised P&amp;L, the amount at risk at your stops, and how many open positions
+                            have no stop — visible to anyone who can see your home screen. It goes blank while the
+                            app lock is switched on, or while Hide amounts is on. The figures are worked out on the
+                            phone and nothing it shows is sent anywhere.</p>
                     </div>
                 </details>
 
@@ -942,8 +1165,11 @@
                     <summary>How do I delete my account?</summary>
                     <div class="faq-answer">
                         <p>See the <a href="account-deletion.html">Account Deletion</a> page. In short: email us to
-                            have the authentication record removed, and clear the device data yourself from Settings →
-                            Data Management → Clear All Data, since we cannot reach it.</p>
+                            have the authentication record removed, and clear the device data yourself, since we
+                            cannot reach it. Settings → Your data → <strong>Delete everything</strong> deletes the
+                            journal — trades, buys and sells, dividends, splits, deposits and withdrawals, and the
+                            copies kept before a restore — and clearing the app's storage in your phone's settings,
+                            or uninstalling, removes the rest.</p>
                     </div>
                 </details>
             </section>
@@ -964,7 +1190,8 @@
                 <details class="faq-item" id="q-subscribe">
                     <summary>How do I subscribe?</summary>
                     <div class="faq-answer">
-                        <p>Through the Google Play Store, from Settings → Subscription or from any premium badge.</p>
+                        <p>Through the Google Play Store, from your plan under Settings → You, or from any premium
+                            badge.</p>
                     </div>
                 </details>
 
@@ -1011,8 +1238,8 @@
                     <div class="faq-answer">
                         <p>Yes — everything except Google Drive backup and restore, sign-in, subscription
                             verification, and fetching a stock's Trendlyne scores. Data is local and every
-                            calculation is on-device. When you lose connection the app shows a banner and carries
-                            on; a stock's scores show the last copy fetched, with its date.</p>
+                            calculation is on-device, the PDF report included. When you lose connection the app shows
+                            a banner and carries on; a stock's scores show the last copy fetched, with its date.</p>
                     </div>
                 </details>
 
@@ -1028,8 +1255,10 @@
                             <li>🇰🇷 KRW (₩) — South Korean Won</li>
                             <li>🇹🇭 THB (฿) — Thai Baht</li>
                         </ul>
-                        <p>Change it in Settings → General → Currency. It changes how amounts are displayed; it does
-                            not convert historic figures.</p>
+                        <p>Change it in Settings → Your book → Currency. Amounts are never converted — they are kept as
+                            you typed them. With trades recorded, the app asks which is true: if the currency was set
+                            wrong at the start, switching keeps every trade and changes only the symbol; or you can
+                            start over, which deletes the journal. The tax reports are offered only in rupees.</p>
                     </div>
                 </details>
 
@@ -1193,7 +1422,7 @@
           "name": "What is Trader Insight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A trade journal and analytics app for your phone. You record the trades you have taken and it works out what your performance, risk and discipline actually look like, across 36 charts, 23 analytics panels, a rule simulator, discipline scoring, PDF and tax reports, and Google Drive backup. It is not a trading platform, a broker, or a financial advisor."
+            "text": "A trade journal and analytics app for your phone. You record the trades you have taken and it works out what your performance, risk and discipline actually look like, across 36 charts, 24 analytics panels, a rule simulator, discipline scoring, PDF and tax reports, and Google Drive backup. It is not a trading platform, a broker, or a financial advisor."
           }
         },
         {
@@ -1209,7 +1438,7 @@
           "name": "Where is my trade data stored?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In encrypted local storage on your device. There is no account sync and no server-side copy. The one exception is Google Drive backup, which you switch on yourself and which writes to your own Google Drive."
+            "text": "In the app's private storage on your device, which current Android versions encrypt at rest with the rest of the phone. There is no account sync and no server-side copy. The exceptions are Google Drive backup, which you switch on yourself and which writes to your own Google Drive, and your phone's own Android backup if you have it switched on, which leaves the app PIN out."
           }
         },
         {
@@ -1217,7 +1446,7 @@
           "name": "Can I import trades from a CSV file?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, at trade level (one row per complete trade) or transaction level (one row per BUY or SELL). Recognised headers are matched automatically and anything left over is matched by you on a column-matching screen that shows a sample value from your own file. Duplicates are flagged before anything is written."
+            "text": "Yes, at trade level (one row per complete trade) or transaction level (one row per BUY or SELL). Recognised headers are matched automatically and anything left over is matched by you on a column-matching screen that shows a sample value from your own file. Duplicates are flagged before anything is written, rows that do not come in can be saved to fix, and the last import can be undone."
           }
         },
         {
@@ -1233,7 +1462,7 @@
           "name": "How does the tax report work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It sorts closed positions into long-term and short-term capital gains by holding period over the Indian April to March financial year, totals each, and exports as CSV for a chartered accountant. It is a working document, not tax advice."
+            "text": "It works out the whole Indian April to March financial year as the return does: gains matched first-in-first-out, losses set off within each head, losses from earlier years carried in, the Rs 1.25 lakh exemption on long-term equity gains, and same-day share trades as speculative income, with dividends shown beside it. It covers stocks, ETFs, mutual funds and F&O, and exports as CSV for a chartered accountant. It is a working document, not tax advice."
           }
         },
         {
@@ -1241,7 +1470,7 @@
           "name": "Does Trader Insight work offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, apart from Google Drive backup and restore, sign-in, and subscription verification. Data is local and every calculation runs on the device."
+            "text": "Yes, apart from Google Drive backup and restore, sign-in, subscription verification, and fetching a stock's Trendlyne scores. Data is local and every calculation runs on the device, the PDF report included."
           }
         },
         {

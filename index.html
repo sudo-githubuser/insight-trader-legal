@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trader Insight — Trade Journal &amp; Analytics for Android</title>
     <meta name="description"
-        content="Trader Insight is an on-device trade journal for stocks, F&amp;O, mutual funds and MTF. 36 charts, 23 analytics panels, risk guardrails, a rule simulator, trading books, discipline tracking, LTCG/STCG tax reports and Google Drive backup. Your trades never touch our servers.">
+        content="Trader Insight is an on-device trade journal for stocks, F&amp;O, mutual funds and MTF. 36 charts, 24 analytics panels, risk guardrails, a rule simulator, trading books, deposits and withdrawals, discipline tracking, tax reports for the whole year and Google Drive backup. Your trades never touch our servers.">
     <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
 
@@ -69,10 +69,10 @@
 
     <main id="main">
         <section class="hero">
-            <span class="hero-badge">📊 Trade journal &amp; analytics <span class="num">v2026.8.2</span></span>
+            <span class="hero-badge">📊 Trade journal &amp; analytics <span class="num">v2026.9.2</span></span>
             <h1>Find out what your<br>trading habits cost you</h1>
             <p class="lede">
-                Log every trade, rate it against your own rules, and let 36 charts and 23 analytics
+                Log every trade, rate it against your own rules, and let 36 charts and 24 analytics
                 panels show you the patterns you keep repeating. Every calculation runs on your phone —
                 your trades never reach a server of ours.
             </p>
@@ -104,7 +104,7 @@
                         <div class="stat-label">Interactive charts</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number">23</div>
+                        <div class="stat-number">24</div>
                         <div class="stat-label">Analytics panels</div>
                     </div>
                     <div class="stat">
@@ -122,123 +122,138 @@
         <!-- ================= What is new ================= -->
         <section class="section section-alt" id="whats-new">
             <div class="wrap">
-                <span class="eyebrow">What's new · <span class="num">v2026.9.1</span> · September 2026</span>
-                <h2 class="section-title">What the market thinks of the stock you are holding</h2>
+                <span class="eyebrow">What's new · <span class="num">v2026.9.2</span> · September 2026</span>
+                <h2 class="section-title">Money in and out, tax for the whole year, and a trade you can edit</h2>
                 <p class="section-subtitle">The newest work in the app. The same list is waiting inside it, on the
                     release-notes screen, so you can see what changed without coming back here.</p>
 
                 <div class="feature-grid">
                     <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🎯</div>
-                        <h3>Stock scores on every trade <span class="tag-new">New</span></h3>
-                        <p>Open a stock or ETF trade and see Trendlyne's Quality, Valuation and Technicals scores
-                            for the company, each out of 100, with its one-line verdict &mdash; drawn in the app's
-                            own style, fetched once a day per stock, and kept for when you are offline. An info
-                            button says what each score measures and where the good and weak lines are drawn.
-                            Context about the company, not a recommendation.</p>
+                        <div class="feature-icon" aria-hidden="true">✏️</div>
+                        <h3>Edit a saved trade <span class="tag-new">New</span></h3>
+                        <p>The pencil on a trade's screen now changes its symbol, book, strategy, tags, notes, exit
+                            reason, mood and screenshots. Only what you changed is written, and leaving with changes
+                            unsaved asks first.</p>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🧭</div>
-                        <h3>SWOT, one side at a time <span class="tag-new">New</span></h3>
-                        <p>The company's strengths, weaknesses, opportunities and threats as Trendlyne lists them:
-                            four cards, tap one, read that side. The only thing that leaves your phone for it is
-                            the stock's symbol &mdash; never the trade.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">📐</div>
-                        <h3>The Move <span class="tag-new">New</span></h3>
-                        <p>A Charts tab of its own for what a position did while you held it. Seven charts read
-                            the high and the low each trade reached: where a stop would have survived instead of
-                            being clipped, what a fixed stop or target would have made across every trade, whether
-                            you time entries or exits better, whether you are learning to sit through a move, and
-                            how much of it you handed back. They share one prerequisite — a recorded range — so
-                            they get one tab and one empty state that says how to fill it in, rather than seven
-                            cards apologising separately. Broker CSVs with high and low columns now import them
-                            directly.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🛡️</div>
-                        <h3>Risk limits <span class="tag-new">New</span></h3>
-                        <p>Set a daily loss cap, a ceiling on how much of your capital may be at risk at once, and a
-                            losing-streak threshold. The app checks them <em>while you are entering the trade</em>,
-                            not on a chart three weeks later — and it warns rather than blocks, because a limit that
-                            stops you trading is a limit you will switch off.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">📚</div>
-                        <h3>Trading Books <span class="tag-new">New</span></h3>
-                        <p>Keep long-term investing, swing trading and F&amp;O as separate pots of capital. A 40%
-                            return on the swing book reads very differently once it has been averaged against a
-                            buy-and-hold position — books stop that averaging from happening.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🧪</div>
-                        <h3>Rule Simulator <span class="tag-new">New</span></h3>
-                        <p>Replay your closed trades under rules you did not follow. Eight what-if rules — honour
-                            your written stop, cap position size, skip anything tagged #revenge — and an honest
-                            answer for each trade, including "the record cannot say".</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">📓</div>
-                        <h3>Strategy Playbook <span class="tag-new">New</span></h3>
-                        <p>Write down what each setup requires before you take it, then see how that setup has
-                            actually performed across every trade you tagged with it — win rate, expectancy, and its
-                            best and worst trade side by side.</p>
-                    </article>
-                    <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">📉</div>
-                        <h3>Stop-loss revisions <span class="tag-new">New</span></h3>
-                        <p>Moving a stop is recorded rather than overwritten. The original stop stays put — it is
-                            the denominator your R-multiple is measured against — and every later change is logged
-                            with a date and a reason. What the widened stops cost you stops being a matter of
-                            memory.</p>
+                        <div class="feature-icon" aria-hidden="true">💸</div>
+                        <h3>Money in and out <span class="tag-new">New</span></h3>
+                        <p>Record each deposit and withdrawal with its day. Returns are time-weighted, so money added
+                            in October no longer inflates the year's return, and money taken out no longer reads as a
+                            drawdown.</p>
                     </article>
                     <article class="feature-card">
                         <div class="feature-icon" aria-hidden="true">🧾</div>
-                        <h3>Charges, as a deduction <span class="tag-new">New</span></h3>
-                        <p>Brokerage, MTF interest and tax are no longer three statistics beside the others. They
-                            are shown as the distance between the profit you made and the profit you keep, with a
-                            breakdown behind each one.</p>
+                        <h3>Tax for the whole year <span class="tag-new">New</span></h3>
+                        <p>Losses are set off the way your return sets them off, losses from earlier years are
+                            carried in &mdash; or typed from your last return &mdash; and the ₹1.25 lakh exemption on
+                            long-term gains comes off. Same-day share trades are speculative income, an equity fund
+                            turns long term after one year rather than three, and the report now covers ETFs, funds,
+                            futures and dividends.</p>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🧩</div>
-                        <h3>Unfinished trades <span class="tag-new">New</span></h3>
-                        <p>Closed trades missing an exit reason, a high and low, or a post-trade note are collected
-                            in one place — with what filling each one in actually switches on. Not nagging: an
-                            empty analytics card usually means a missing field, and this says which.</p>
+                        <div class="feature-icon" aria-hidden="true">✂️</div>
+                        <h3>Splits and bonuses <span class="tag-new">New</span></h3>
+                        <p>Record a split or bonus on a holding and everything bought and sold before the ex-date is
+                            restated, so the new shares can be sold and your result stays the same. A bonus comes in
+                            at nil cost on the ex-date, the way tax treats it.</p>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🔀</div>
-                        <h3>Import that matches your broker <span class="tag-new">New</span></h3>
-                        <p>A CSV with unfamiliar headers is no longer refused. The app maps what it recognises,
-                            shows a sample value from your file beside every column, and remembers the mapping — so
-                            the next statement from the same broker imports without being taught again.</p>
+                        <div class="feature-icon" aria-hidden="true">💰</div>
+                        <h3>Dividends <span class="tag-new">New</span></h3>
+                        <p>Record a dividend, and the tax deducted from it, against a holding. The trade shows what
+                            the position has made with them, and the tax report counts them as income at your slab
+                            rate.</p>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🙈</div>
-                        <h3>Hide amounts <span class="tag-new">New</span></h3>
-                        <p>One tap on the dashboard masks every figure on it. For opening your journal on a train,
-                            or handing someone your phone to look at a chart without handing them your P&amp;L.</p>
+                        <div class="feature-icon" aria-hidden="true">📅</div>
+                        <h3>F&amp;O contracts and expiry <span class="tag-new">New</span></h3>
+                        <p>Name the contract when you add an F&amp;O trade &mdash; expiry, future, call or put, and
+                            strike &mdash; and each strike and expiry is a position of its own. An option still open
+                            after expiry can be closed at 0 from its trade, and an optional alert comes the morning
+                            before a contract you hold expires.</p>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🔎</div>
-                        <h3>Search in Settings <span class="tag-new">New</span></h3>
-                        <p>Settings outgrew one screen. Search it by what a setting does rather than where it
-                            lives — "fingerprint" finds App Lock, "stcg" finds Tax Reports.</p>
+                        <div class="feature-icon" aria-hidden="true">📱</div>
+                        <h3>A home-screen widget <span class="tag-new">New</span></h3>
+                        <p>Today's realised P&amp;L, the risk open at your stops, and how many open positions have no
+                            stop, on your Android home screen. It stays blank while the app lock or Hide amounts is
+                            on.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔭</div>
+                        <h3>One period, asset and book everywhere <span class="tag-new">New</span></h3>
+                        <p>Choose them on Home, Analytics, Charts or Trades and the other three follow, kept between
+                            launches. Home, Charts and Trades can now be narrowed to one book.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📈</div>
+                        <h3>Every sale counted on its own day <span class="tag-new">New</span></h3>
+                        <p>A position sold in parts books each sale when it was made &mdash; on Home, in Analytics and
+                            Charts, and in the PDF report &mdash; so your wins and losses add up to your P&amp;L.
+                            Drawdown is measured against your account rather than your peak profit, and MTF interest
+                            is charged night by night on what was actually borrowed.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🕘</div>
+                        <h3>A time on every buy and sale <span class="tag-new">New</span></h3>
+                        <p>Add Trade, the close screen and the screens for correcting a buy or a sale have a Time
+                            beside the date. A day picked without one is 09:15 for a buy and 15:30 for a sale, and a
+                            sale can no longer land before the purchase it sells.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">✅</div>
+                        <h3>Close exactly what you hold <span class="tag-new">New</span></h3>
+                        <p>"All of it" sells the holding itself, so a fund held in fractions, or an F&amp;O position
+                            that is not a whole number of lots, closes cleanly instead of leaving a sliver open.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔄</div>
+                        <h3>Restores that ask first <span class="tag-new">New</span></h3>
+                        <p>Restoring a backup asks whether to add what is missing or replace everything, keeps the
+                            journal as it was on the phone first, and can be undone from Settings. Backups now carry
+                            your books, money in and out, dividends and splits.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">☁️</div>
+                        <h3>Drive backups that tidy up <span class="tag-new">New</span></h3>
+                        <p>The app keeps its ten newest automatic backups and one a week for twelve weeks, and moves
+                            the rest to Drive's bin; a backup you take yourself is never touched. Home tells you when
+                            the last backup failed or is a week old.</p>
                     </article>
                     <article class="feature-card">
                         <div class="feature-icon" aria-hidden="true">↩️</div>
-                        <h3>Undo for deletes <span class="tag-new">New</span></h3>
-                        <p>Deleting a trade, a transaction or a whole group now offers a way back for a few
-                            seconds — with its transactions intact — instead of asking you to be certain before
-                            anything has happened.</p>
+                        <h3>Imports you can take back <span class="tag-new">New</span></h3>
+                        <p>Undo the last import from the import screen. Rows that did not come in are listed with the
+                            reason and can be saved as a file to fix and import again, dates are read the way brokers
+                            write them, and both import methods now work on the same journal.</p>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🎨</div>
-                        <h3>Colours you can tell apart <span class="tag-new">New</span></h3>
-                        <p>A blue-and-orange profit/loss palette for the roughly 8% of men who cannot reliably
-                            separate the usual green from the usual red. It applies everywhere at once — charts,
-                            cards, snackbars — not just the obvious places.</p>
+                        <div class="feature-icon" aria-hidden="true">🔐</div>
+                        <h3>Forgot PIN, and a stronger lock <span class="tag-new">New</span></h3>
+                        <p>Forgot PIN lets you back in with your account password or the phone's screen lock, and
+                            nothing is deleted. The PIN is stored as a salted hash, the journal stays out of
+                            screenshots and the recent-apps view while the lock is on, and changing the phone's clock
+                            no longer shortens a lockout.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">💱</div>
+                        <h3>Change currency, keep your trades <span class="tag-new">New</span></h3>
+                        <p>Picked the wrong currency at setup? Switching now keeps every trade and changes only the
+                            symbol. The PDF report prints your currency's own symbol instead of "Rs.", and builds with
+                            no connection.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🎯</div>
+                        <h3>Big wins and losses, in R <span class="tag-new">New</span></h3>
+                        <p>The Trades filter finds trades that won 2R or more or lost more than 1R, whatever your
+                            currency or account size. A position filed under two strategies now matches either.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔖</div>
+                        <h3>Tabs that keep their place <span class="tag-new">New</span></h3>
+                        <p>A tap on the bar jumps straight to Analytics, Charts or Insights, and each keeps its tab
+                            and scroll when you come back, refreshing only when the journal has changed.</p>
                     </article>
                 </div>
             </div>
@@ -268,8 +283,17 @@
                         <div class="feature-icon" aria-hidden="true">📈</div>
                         <h3>Trade journaling</h3>
                         <p>Stocks, ETFs, futures, options and mutual funds, plus MTF as a mode on any position.
-                            Futures and options carry lots and lot size; mutual funds carry units and NAV. Nothing is
-                            forced into a shape that does not fit it.</p>
+                            Futures and options carry lots, lot size and their contract; mutual funds carry units, NAV
+                            and whether they are equity or debt. Nothing is forced into a shape that does not fit
+                            it.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">✏️</div>
+                        <h3>Edit a saved trade</h3>
+                        <p>Change a trade's symbol, book, strategy, tags, notes, exit reason, mood or screenshots after
+                            saving it, and correct any buy or sale from its own row. Only what you changed is
+                            written.</p>
                     </article>
 
                     <article class="feature-card" data-groups="journal">
@@ -283,8 +307,25 @@
                     <article class="feature-card" data-groups="journal analytics">
                         <div class="feature-icon" aria-hidden="true">🧾</div>
                         <h3>Transaction-level tracking</h3>
-                        <p>Buy in three batches and sell in two — the app records each leg, works out weighted
-                            average prices and total fees, and keeps track of what is still open.</p>
+                        <p>Buy in three batches and sell in two — the app records each leg with its date and time,
+                            works out weighted average prices and total fees, and keeps track of what is still open. A
+                            sale can never land before the purchase it sells.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal tax">
+                        <div class="feature-icon" aria-hidden="true">✂️</div>
+                        <h3>Splits, bonuses &amp; dividends</h3>
+                        <p>Record a split and every earlier buy and sale is restated, so the new shares can be sold;
+                            a bonus comes in at nil cost on the ex-date. Dividends, with the tax deducted from them,
+                            sit on the holding and in the tax report.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="journal">
+                        <div class="feature-icon" aria-hidden="true">📅</div>
+                        <h3>F&amp;O contracts &amp; expiry</h3>
+                        <p>Name the contract — expiry, future, call or put, and strike — and each strike and expiry is
+                            a position of its own. An expired option can be closed at 0, and an optional alert comes
+                            the morning before expiry.</p>
                     </article>
 
                     <article class="feature-card" data-groups="journal analytics">
@@ -359,8 +400,9 @@
 
                     <article class="feature-card" data-groups="analytics">
                         <div class="feature-icon" aria-hidden="true">📑</div>
-                        <h3>23 analytics panels</h3>
-                        <p>Expectancy, drawdown analysis and the underwater curve, Sharpe and Sortino,
+                        <h3>24 analytics panels</h3>
+                        <p>Expectancy, your open positions by Trendlyne score, drawdown analysis and the underwater
+                            curve, Sharpe and Sortino,
                             recovery after a loss, cost of mistakes, pattern recognition, symbol loyalty,
                             exit quality, MTF funding analysis — plus a live risk tab for open
                             positions.</p>
@@ -395,6 +437,14 @@
                         <h3>Capital deployed &amp; at risk</h3>
                         <p>How much money is actually in the market right now, how much of it is exposed once your
                             stops are counted, and what that looks like over time — per book, if you use books.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">💸</div>
+                        <h3>Money in and out</h3>
+                        <p>Record deposits and withdrawals with their dates, and returns are measured time-weighted:
+                            money added part-way does not inflate the year, and money taken out is not a drawdown.
+                            Position sizing works from capital plus deposits to date.</p>
                     </article>
 
                     <article class="feature-card" data-groups="discipline">
@@ -455,8 +505,9 @@
                         <div class="feature-icon" aria-hidden="true">☁️</div>
                         <h3>Google Drive backup</h3>
                         <p>Manual or automatic backups into a folder in <em>your</em> Google Drive, with your trade
-                            screenshots bundled in rather than left behind. List them, restore any one of them on a
-                            new device, delete the old ones. The files never pass through us.</p>
+                            screenshots bundled in rather than left behind. Automatic ones tidy up after themselves.
+                            A restore asks whether to add what is missing or replace everything, and can be undone.
+                            The files never pass through us.</p>
                     </article>
 
                     <article class="feature-card" data-groups="data">
@@ -464,7 +515,8 @@
                         <h3>CSV import that adapts to your file</h3>
                         <p>Trade-level or transaction-level, headers matched automatically where they can be and by
                             you where they cannot, with a sample value shown beside each column. The mapping is
-                            remembered per broker, and duplicates are flagged before anything is written.</p>
+                            remembered per broker, duplicates are flagged before anything is written, rows that do
+                            not come in can be saved to fix, and the last import can be undone.</p>
                     </article>
 
                     <article class="feature-card" data-groups="data">
@@ -477,9 +529,11 @@
                     <article class="feature-card" data-groups="data">
                         <div class="feature-icon" aria-hidden="true">🔒</div>
                         <h3>Privacy &amp; app lock</h3>
-                        <p>Trades live in encrypted local storage. Add a PIN, add fingerprint or face unlock, set
-                            how quickly the app re-locks, and hide every amount on the dashboard with one tap.
-                            Nothing about your positions leaves the device unless you ask it to.</p>
+                        <p>Trades live in the app's private storage on your phone. Add a PIN — kept only as a salted
+                            hash, with Forgot PIN if you lose it — add fingerprint or face unlock, set how quickly the
+                            app re-locks, and hide every amount on the dashboard with one tap. While the lock is on,
+                            the app stays out of screenshots. Nothing about your positions leaves the device unless
+                            you ask it to.</p>
                     </article>
 
                     <article class="feature-card" data-groups="data">
@@ -493,31 +547,35 @@
                     <article class="feature-card" data-groups="data">
                         <div class="feature-icon" aria-hidden="true">📴</div>
                         <h3>Works offline</h3>
-                        <p>Everything except backup, sign-in and subscription checks works with no connection at
-                            all. Losing signal shows a banner, not an error screen.</p>
+                        <p>Everything except backup, sign-in, subscription checks and fetching a stock's scores
+                            works with no connection at all, the PDF report included. Losing signal shows a banner,
+                            not an error screen.</p>
                     </article>
 
                     <article class="feature-card" data-groups="data">
                         <div class="feature-icon" aria-hidden="true">🔍</div>
                         <h3>Filters, search and settings search</h3>
-                        <p>Filter trades by date, asset type, strategy, book, P&amp;L range, sentiment and tags —
-                            combined. Search symbols, search your notes, and search Settings itself.</p>
+                        <p>Filter trades by date, asset type, strategy, book, big wins and losses in R, sentiment and
+                            tags — combined. The period, asset and book follow you across Home, Analytics, Charts and
+                            Trades. Search symbols, search your notes, and search Settings itself.</p>
                     </article>
 
                     <article class="feature-card" data-groups="tax">
                         <div class="feature-icon" aria-hidden="true">🧾</div>
                         <h3>Tax reports</h3>
-                        <p>Closed positions sorted into long-term and short-term capital gains by holding period,
-                            matched FIFO lot by lot, across the Indian April–March financial year, exportable as CSV
-                            for your CA.</p>
+                        <p>The whole Indian April–March year worked out as the return does it: gains matched FIFO lot
+                            by lot, losses set off, earlier years' losses carried in, the ₹1.25 lakh exemption taken
+                            off, same-day trades as speculative income, and dividends beside it — for stocks, ETFs,
+                            funds and F&amp;O, exportable as CSV for your CA.</p>
                     </article>
 
                     <article class="feature-card" data-groups="tax discipline">
                         <div class="feature-icon" aria-hidden="true">🔔</div>
                         <h3>Reminders that arrive in time</h3>
                         <p>A notification before a holding crosses from short-term into long-term, so the tax
-                            consequence of an exit is something you know about in advance — and an optional risk
-                            alert when you are past your own daily loss or exposure limit.</p>
+                            consequence of an exit is something you know about in advance, an optional risk alert
+                            when you are past your own daily loss or exposure limit, and one the morning before an
+                            F&amp;O contract you hold expires.</p>
                     </article>
 
                     <article class="feature-card" data-groups="tax">
@@ -525,7 +583,8 @@
                         <h3>PDF trade insight reports</h3>
                         <p>Performance, discipline and analytics for a week, a month, the year to date or a full
                             financial year — or for exactly the set of trades your filters are showing, so "every
-                            F&amp;O trade tagged #revenge" can be a report too.</p>
+                            F&amp;O trade tagged #revenge" can be a report too. Set in your own currency, and built
+                            on the phone.</p>
                     </article>
 
                     <article class="feature-card" data-groups="personal">
@@ -555,7 +614,14 @@
                         <h3>Seven currencies</h3>
                         <p>INR (₹), USD ($), EUR (€), GBP (£), JPY (¥), KRW (₩) and THB (฿), switchable from
                             Settings at any time — with lakh and crore grouping under INR and thousands everywhere
-                            else.</p>
+                            else. Amounts are never converted, and switching keeps your trades.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="personal">
+                        <div class="feature-icon" aria-hidden="true">📱</div>
+                        <h3>Home-screen widget</h3>
+                        <p>Today's realised P&amp;L, the risk open at your stops, and how many open positions have no
+                            stop, on your Android home screen — blank while the app lock or Hide amounts is on.</p>
                     </article>
 
                     <article class="feature-card" data-groups="personal">
@@ -640,7 +706,7 @@
                 <div class="link-grid">
                     <a href="faq.html" class="link-card">
                         <h3>FAQs</h3>
-                        <p>Seventy-odd questions on features, data, subscriptions and risk.</p>
+                        <p>Nearly a hundred questions on features, data, tax, subscriptions and risk.</p>
                     </a>
                     <a href="privacy.html" class="link-card">
                         <h3>Privacy Policy</h3>
@@ -719,8 +785,8 @@
       "name": "Trader Insight",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Android",
-      "softwareVersion": "2026.8.2",
-      "description": "An on-device trade journal and analytics app for stocks, F&O, mutual funds and MTF, with 36 charts, 23 analytics panels, risk guardrails, discipline tracking, a rule simulator, LTCG/STCG tax reports and Google Drive backup.",
+      "softwareVersion": "2026.9.2",
+      "description": "An on-device trade journal and analytics app for stocks, F&O, mutual funds and MTF, with 36 charts, 24 analytics panels, risk guardrails, discipline tracking, a rule simulator, deposits and withdrawals, splits, bonuses and dividends, tax reports for the whole year and Google Drive backup.",
       "url": "https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding",
       "installUrl": "https://play.google.com/store/apps/details?id=com.trading.journal.stock.app.journal_for_tarding",
       "offers": {
