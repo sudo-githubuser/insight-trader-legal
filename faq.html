@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQs — Trader Insight</title>
     <meta name="description"
-        content="Answers about Trader Insight: trade journaling, splits, bonuses and dividends, F&amp;O contracts, deposits and withdrawals, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, sector exposure, CSV, contract-note and CDSL account-statement import and undo, Google Drive backup and restore, tax for the whole year, the app lock, the no-refund subscription policy and privacy.">
+        content="Answers about Trader Insight: trade journaling, splits, bonuses and dividends, F&amp;O contracts, deposits and withdrawals, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, sector exposure, CSV, contract-note and CDSL account-statement import and undo, shorts, advance tax and the long-term exemption left, Google Drive backup and restore, tax for the whole year, the app lock, the no-refund subscription policy and privacy.">
     <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
@@ -346,6 +346,9 @@
                             tax deducted at source, the day it was paid, and a note. The trade lists its dividends
                             with what the position has made including them, and the tax report counts them as income
                             at your slab rate, apart from the tax on your gains.</p>
+                        <p>Home has a <strong>Dividend income</strong> card for the period: what was paid before TDS, the
+                            TDS, and what is kept after tax. It is not part of net P&amp;L, which stays the figure to check
+                            against your broker's statement.</p>
                     </div>
                 </details>
 
@@ -359,6 +362,21 @@
                         <p>A contract still open after its expiry is tagged on the Trades list, and an option can be
                             closed at 0 from its trade screen. Turn on <strong>F&amp;O expiry alerts</strong> in
                             Settings for a reminder the morning before.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-shorts">
+                    <summary>Can I record a short &mdash; an option written, a future sold, or shares shorted for the day?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. On Add Trade, choose <strong>Sell</strong> as the first transaction for F&amp;O, a stock or
+                            an ETF. A short is closed by buying it back, and its result runs the right way up on every
+                            screen and in tax. Fill in <strong>Margin blocked</strong> if you want the return measured
+                            against the margin; without it, the return is measured against the contract value, and the trade
+                            says which. MTF is not offered for a short.</p>
+                        <p>A trade import reads an optional Side column (Long or Short). A transaction import opens a short
+                            from a sale with nothing open before it: always for F&amp;O, and for shares only when the file
+                            buys them back the same day. Trades saved as Sell before shorts existed are listed once on Home,
+                            for you to say whether each was a short or a buy sold later.</p>
                     </div>
                 </details>
 
@@ -440,6 +458,18 @@
                         <p>The period, the asset and the book are shared: choose them on Home, Analytics, Charts or
                             Trades and the other three follow, and they are kept between launches.</p>
                         <p>Your notes are searchable separately, and results show the line that matched.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-periods">
+                    <summary>Which periods can I look at, and how do I compare one with the one before?</summary>
+                    <div class="faq-answer">
+                        <p>The period menu has rolling windows and financial years, and <strong>More periods…</strong> adds
+                            this and last month, this and last quarter (numbered the financial-year way, such as Q3 FY
+                            26-27) and a custom range you pick on a calendar. A custom range is kept until you change it.</p>
+                        <p>The compare card on Home sets net P&amp;L, trades and win rate for the period beside the one
+                            before it: the previous month, quarter or year, or as many days before a rolling window or
+                            custom range. It is hidden for all time, and can be moved or hidden under Customize Home.</p>
                     </div>
                 </details>
             </section>
@@ -1065,6 +1095,9 @@
                             tax that falls in what you are looking at; Capital and tax and the tax report show the
                             working line by line. Rates are set per financial year, and the report exports as CSV for
                             your chartered accountant. It is offered when your currency is the rupee.</p>
+                        <p>MTF interest comes off your net P&amp;L but not off taxable profit, unless you turn on
+                            <strong>Deduct MTF interest</strong> under Capital and tax for that year. Whether it can be
+                            deducted depends on how you file: as capital gains it usually cannot, as business income it can.</p>
                     </div>
                 </details>
 
@@ -1086,6 +1119,55 @@
                             held; one bought earlier is long term after two years. Set the type on Add Trade, change
                             it from the trade's screen, or import it with a <code>fund_type</code> column. Funds saved
                             before the type existed read as equity.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-etf-tax">
+                    <summary>How are ETFs taxed?</summary>
+                    <div class="faq-answer">
+                        <p>By what the ETF holds, set on Add Trade or from the trade's screen. An equity ETF is taxed like
+                            shares. A gold, silver or overseas ETF is taxed at your slab rate if held a year or less, and at
+                            the long-term rate after that, with no ₹1.25 lakh exemption. A debt ETF bought on or after 1
+                            April 2023 is taxed at your slab rate however long it is held. ETFs saved before the choice
+                            existed read as equity.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-stt">
+                    <summary>What does "These fees include STT" do?</summary>
+                    <div class="faq-answer">
+                        <p>STT cannot be deducted from capital gains, so when a trade's fees include it, tax adds it back:
+                            0.1% of the buy and of the sale for shares held overnight, 0.001% of the sale for equity ETFs
+                            and funds, and never more than the fees themselves. Intraday and F&amp;O deduct STT as a
+                            business expense, so nothing is added back there. Untick it on a trade whose fees leave STT out,
+                            or change every trade sold in a year under Capital and tax. A fee template remembers the answer
+                            for the trades that use it.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-advance-tax">
+                    <summary>How do I plan advance tax?</summary>
+                    <div class="faq-answer">
+                        <p>Open <strong>Advance tax</strong> from Capital and tax. It works out the year's tax on your
+                            trades and shows what should be paid by each instalment &mdash; 15%, 45%, 75% and 100% by 15
+                            June, September, December and March &mdash; what you have paid by each, and an estimate of the
+                            interest on a shortfall, at 1% a month. Tax on a capital gain counts from the instalment after
+                            it was made. Under ₹10,000 for the year, nothing is due.</p>
+                        <p>Add each challan you pay with its date and amount. A reminder comes three days before a due date
+                            while something is still owed; switch it off there if you do not want it. Only the tax on your
+                            trades is counted, not your other income.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-exemption-left">
+                    <summary>How much of the long-term exemption is left?</summary>
+                    <div class="faq-answer">
+                        <p>The <strong>Long-term exemption</strong> card on Capital and tax shows how much of the year's
+                            ₹1.25 lakh exemption on long-term equity gains is used, and how much long-term gain can still be
+                            booked tax-free before 31 March. It lists the open holdings that are long term already, and
+                            those turning long term in the next 60 days, each parcel by its own buy date and at cost: the
+                            app keeps no market prices. Gold, overseas and debt ETFs and shorts are left out. An optional
+                            reminder on 1 and 20 March can be switched on there.</p>
                     </div>
                 </details>
 
