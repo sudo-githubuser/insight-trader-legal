@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQs — Trader Insight</title>
     <meta name="description"
-        content="Answers about Trader Insight: trade journaling, splits, bonuses and dividends, F&amp;O contracts, deposits and withdrawals, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, sector exposure, CSV and contract-note import and undo, Google Drive backup and restore, tax for the whole year, the app lock, the no-refund subscription policy and privacy.">
+        content="Answers about Trader Insight: trade journaling, splits, bonuses and dividends, F&amp;O contracts, deposits and withdrawals, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, sector exposure, CSV, contract-note and CDSL account-statement import and undo, Google Drive backup and restore, tax for the whole year, the app lock, the no-refund subscription policy and privacy.">
     <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
@@ -124,8 +124,8 @@
                 <details class="faq-item" id="q-broker">
                     <summary>Does it connect to my Demat or broker account?</summary>
                     <div class="faq-answer">
-                        <p>No, and it is not planned. Trades get in by typing them, by importing a CSV or a contract
-                            note, or by restoring a backup. That is also why the app can never place an order on your
+                        <p>No, and it is not planned. Trades get in by typing them, by importing a CSV, a contract
+                            note or a CDSL account statement, or by restoring a backup. That is also why the app can never place an order on your
                             behalf.</p>
                     </div>
                 </details>
@@ -879,6 +879,26 @@
                     </div>
                 </details>
 
+                <details class="faq-item" id="q-cas">
+                    <summary>Can I import my CDSL consolidated account statement (CAS)?</summary>
+                    <div class="faq-answer">
+                        <p>Yes: <strong>Import trades › Consolidated account statement</strong>. Choose the CAS PDF CDSL
+                            emails each month. It is locked with your PAN in capitals; the app asks for it, opens the
+                            statement on your phone and does not keep it. The statement itself never leaves the
+                            phone.</p>
+                        <p>Before anything goes in, every share, ETF and fund on it &mdash; in CDSL and NSDL demat
+                            accounts and in fund folios &mdash; is listed against your journal, each with a box to
+                            leave it out. One you do not hold yet comes in as what you held when the month began,
+                            bought on its first day, then the month's buys and sales. One you already hold is shown as
+                            the same, more or fewer than the statement, and only the difference comes in, so trades
+                            entered from contract notes are not entered twice.</p>
+                        <p>The statement records shares moved, not their prices, so each share is offered at its
+                            closing price on the statement's last day: tap a row to put in what you paid or got. Funds
+                            come in at their NAV, and a fund held from before at what was invested in it. Bonds,
+                            pledges and transfers are left out. The import can be undone like any other.</p>
+                    </div>
+                </details>
+
                 <details class="faq-item" id="q-import-undo">
                     <summary>Can I undo an import?</summary>
                     <div class="faq-answer">
@@ -1461,7 +1481,7 @@
           "name": "Does Trader Insight connect to my Demat or broker account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Trades get in by typing them, by importing a CSV or a contract note, or by restoring a backup. The app can never place an order on your behalf."
+            "text": "No. Trades get in by typing them, by importing a CSV, a contract note or a CDSL account statement, or by restoring a backup. The app can never place an order on your behalf."
           }
         },
         {

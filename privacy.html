@@ -122,6 +122,7 @@
                 <li>The Trendlyne scores last fetched for each stock, the sector and industry it is filed under, and the scores noted on a trade</li>
                 <li>Which buys and sales each of your last five imports added, so an import can be undone</li>
                 <li>Which contract notes you have imported, by their number, so the same note is not imported twice by mistake</li>
+                <li>Which CDSL account statements you have imported, by the month they cover, so you are warned before one goes in again</li>
                 <li>Your app PIN, if you set one — never as typed, only as a salted hash in Android's secure storage</li>
                 <li>Preferences — theme, accent colour, currency, which charts and analytics panels are visible, dashboard layout, import column mappings, notification settings</li>
             </ul>
@@ -188,6 +189,7 @@
                 <li>Your contacts, SMS, call logs or location</li>
             </ul>
             <p>When you import a contract note, the App reads the PDF on your phone and keeps only the trades and charges it finds, as if you had typed them in. The note itself is not kept or sent anywhere. A note's password — for a Dhan note, your PAN — is used once to open it on your phone and is not stored.</p>
+            <p>When you import a CDSL consolidated account statement, the App reads the PDF on your phone the same way. It keeps only the holdings, buys and sales you choose to bring in, with the prices you confirm, as if you had typed them in. Your name, address, PAN, demat account and client IDs, folio numbers and the rest of the statement are not kept, and the statement is not sent anywhere. Its password — your PAN — is used once to open it on your phone and is not stored.</p>
             <p>The App is not connected to any broker or exchange. It cannot place an order, and it does not fetch live prices — the list of NSE and BSE symbols it offers while you type is a file bundled inside the App, not a request to a server. The only requests made about a stock are the Trendlyne ones described above — its scores and its sector — and they carry the symbol alone.</p>
         </section>
 
