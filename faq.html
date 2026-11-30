@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQs — Trader Insight</title>
     <meta name="description"
-        content="Answers about Trader Insight: trade journaling, splits, bonuses and dividends, F&amp;O contracts, deposits and withdrawals, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, sector exposure, CSV import and undo, Google Drive backup and restore, tax for the whole year, the app lock, the no-refund subscription policy and privacy.">
+        content="Answers about Trader Insight: trade journaling, splits, bonuses and dividends, F&amp;O contracts, deposits and withdrawals, trading books, risk limits, the rule simulator, analytics, Trendlyne stock scores and SWOT, sector exposure, CSV and contract-note import and undo, Google Drive backup and restore, tax for the whole year, the app lock, the no-refund subscription policy and privacy.">
     <meta name="theme-color" content="#EFF3F8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#080A0E" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
@@ -124,8 +124,9 @@
                 <details class="faq-item" id="q-broker">
                     <summary>Does it connect to my Demat or broker account?</summary>
                     <div class="faq-answer">
-                        <p>No, and it is not planned. Trades get in by typing them, by importing a CSV, or by restoring
-                            a backup. That is also why the app can never place an order on your behalf.</p>
+                        <p>No, and it is not planned. Trades get in by typing them, by importing a CSV or a contract
+                            note, or by restoring a backup. That is also why the app can never place an order on your
+                            behalf.</p>
                     </div>
                 </details>
 
@@ -863,6 +864,21 @@
                     </div>
                 </details>
 
+                <details class="faq-item" id="q-contract-note">
+                    <summary>Can I import a contract note?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, from Dhan for now: <strong>Import trades › A contract note</strong>. Choose the PDF Dhan
+                            emails after each trading day &mdash; equity, F&amp;O or MCX commodity. If it is locked, the
+                            app asks for its password (your PAN in capitals), opens it on your phone and does not keep
+                            it. The note itself never leaves the phone.</p>
+                        <p>Each stock or contract comes in as one buy and one sale for the day at its average price,
+                            with the note's charges shared across them by value, and a sale closes the holding already
+                            in your journal. MCX contracts are kept with F&amp;O, marked MCX. Positions the note only
+                            brings or carries forward are not trades and are left out. The import can be undone like
+                            any other, and the app warns before the same note goes in twice.</p>
+                    </div>
+                </details>
+
                 <details class="faq-item" id="q-import-undo">
                     <summary>Can I undo an import?</summary>
                     <div class="faq-answer">
@@ -1445,7 +1461,7 @@
           "name": "Does Trader Insight connect to my Demat or broker account?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Trades get in by typing them, by importing a CSV, or by restoring a backup. The app can never place an order on your behalf."
+            "text": "No. Trades get in by typing them, by importing a CSV or a contract note, or by restoring a backup. The app can never place an order on your behalf."
           }
         },
         {
