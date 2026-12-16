@@ -123,33 +123,77 @@
         <section class="section section-alt" id="whats-new">
             <div class="wrap">
                 <span class="eyebrow">What's new · December 2026</span>
-                <h2 class="section-title">Up to 10 contract notes at once, and how each trade came in</h2>
+                <h2 class="section-title">Goals, payoff graphs for F&amp;O, and a nudge to log your trades</h2>
                 <p class="section-subtitle">The newest work in the app. The same list is waiting inside it, on the
                     release-notes screen, so you can see what changed without coming back here.</p>
 
                 <div class="feature-grid">
                     <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🎯</div>
+                        <h3>Goals (Pro) <span class="tag-new">New</span></h3>
+                        <p><strong>Settings › Goals</strong> sets targets and limits that repeat each week, month, quarter or
+                            financial year: profit, a loss limit, return, win rate, most trades, rules followed. Life goals
+                            track a sum you are saving towards, with a projection of when you reach it. Progress shows as
+                            rings on Home.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📈</div>
+                        <h3>Payoff graphs (Pro) <span class="tag-new">New</span></h3>
+                        <p>An F&amp;O trade's screen draws its payoff at expiry, and the F&amp;O strategies screen groups
+                            legs into the strategy they make. <strong>Analytics › Overview</strong> adds F&amp;O strategies
+                            and the shape of your results.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🗓️</div>
+                        <h3>Reminder to log trades <span class="tag-new">New</span></h3>
+                        <p>After 3 market days with nothing logged, a notification reminds you, and tapping it opens Add
+                            trade. NSE holidays are skipped. Set the days and time, or turn it off, in
+                            <strong>Settings › Reminders</strong>.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔢</div>
+                        <h3>Amounts with commas <span class="tag-new">New</span></h3>
+                        <p>Every money box groups the figure as you type, 2,30,000, with the short form, 2.3L, shown
+                            faintly at the end.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">👆</div>
+                        <h3>More to tap <span class="tag-new">New</span></h3>
+                        <p><strong>Analytics › Habits › What the habits cost</strong> opens the trades behind each habit.
+                            <strong>Charts › You against the index</strong> lets you set the year's index return right
+                            there, negative years included.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔧</div>
+                        <h3>Fixes <span class="tag-new">New</span></h3>
+                        <p>A CSV row with a blank side whose notes say short or sold to open now imports as a short.
+                            Closing a short in profit says so. The import screen no longer opens again after picking a
+                            file, subscribing or coming back to the app, and the app no longer flashes a loading screen
+                            when you switch back to it. The rule chart says plainly when no fixed stop or target would
+                            have done better.</p>
+                    </article>
+                    <article class="feature-card">
                         <div class="feature-icon" aria-hidden="true">📚</div>
-                        <h3>Several contract notes at once (Pro) <span class="tag-new">New</span></h3>
+                        <h3>Several contract notes at once (Pro)</h3>
                         <p><strong>Import trades › Several contract notes</strong> takes up to 10 notes, from any mix of
                             brokers. One password is tried on every locked note, all of them show in one preview with a
                             tick each, and a note imported before starts unticked. Each note can be undone on its own.</p>
                     </article>
                     <article class="feature-card">
                         <div class="feature-icon" aria-hidden="true">🏦</div>
-                        <h3>Choose the broker first <span class="tag-new">New</span></h3>
+                        <h3>Choose the broker first</h3>
                         <p>A single contract note now starts by asking whose it is. If the note turns out to be another
                             broker's, the app says so and offers to import it as that broker's.</p>
                     </article>
                     <article class="feature-card">
                         <div class="feature-icon" aria-hidden="true">🏷️</div>
-                        <h3>How a trade was added <span class="tag-new">New</span></h3>
+                        <h3>How a trade was added</h3>
                         <p>A trade's screen shows, under its name, how it came in: added manually, a CSV of whole trades
                             or of single buys and sells, a contract note and its broker, or a CDSL statement.</p>
                     </article>
                     <article class="feature-card">
                         <div class="feature-icon" aria-hidden="true">🔠</div>
-                        <h3>Names as the exchange lists them <span class="tag-new">New</span></h3>
+                        <h3>Names as the exchange lists them</h3>
                         <p>A stock goes by the name the NSE or BSE list gives it, whether typed, imported or read
                             from a contract note: K.P.R. Mill Limited, not K.p.r Mills. Names already saved are put right
                             too, and a long name wraps on its trade's screen.</p>
@@ -167,11 +211,11 @@
                         <h3>Turn a position the right way round</h3>
                         <p>An open position recorded as a long that was a short, or the other way, can be turned round
                             from the ⋮ on its screen or the LONG / SHORT tag on the close screen. Importing a CSV with no
-                            side column now flags rows whose notes say short, with an Import as short button for each.</p>
+                            side column now reads rows whose notes say short as shorts.</p>
                     </article>
                     <article class="feature-card">
                         <div class="feature-icon" aria-hidden="true">🔧</div>
-                        <h3>Fixes</h3>
+                        <h3>Fixes, earlier in December</h3>
                         <p>A short's entries read as sales and buy-backs everywhere. The exit price stays filled in when
                             you scroll down the close screen and back. A stock Trendlyne gave no sector for is asked about
                             again after a week. A contract note or statement that goes in cleanly says so in a line
@@ -401,6 +445,13 @@
                     </article>
 
                     <article class="feature-card" data-groups="analytics">
+                        <div class="feature-icon" aria-hidden="true">📈</div>
+                        <h3>F&amp;O payoff graphs (Pro)</h3>
+                        <p>Each F&amp;O trade's payoff at expiry, its legs grouped into the strategy they make, and
+                            the shape of your results on Analytics.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="analytics">
                         <div class="feature-icon" aria-hidden="true">📑</div>
                         <h3>24 analytics panels</h3>
                         <p>Expectancy, your open positions by Trendlyne score, drawdown analysis and the underwater
@@ -576,8 +627,17 @@
                         <h3>Reminders that arrive in time</h3>
                         <p>A notification before a holding crosses from short-term into long-term, so the tax
                             consequence of an exit is something you know about in advance, an optional risk alert
-                            when you are past your own daily loss or exposure limit, and one the morning before an
-                            F&amp;O contract you hold expires.</p>
+                            when you are past your own daily loss or exposure limit, one the morning before an
+                            F&amp;O contract you hold expires, and a nudge after a few market days with no trade
+                            logged.</p>
+                    </article>
+
+                    <article class="feature-card" data-groups="discipline">
+                        <div class="feature-icon" aria-hidden="true">🎯</div>
+                        <h3>Goals (Pro)</h3>
+                        <p>Targets and limits for each week, month, quarter or financial year &mdash; profit, a loss
+                            limit, return, win rate, most trades, rules followed &mdash; and life goals with a projection
+                            of when you get there, shown as rings on Home.</p>
                     </article>
 
                     <article class="feature-card" data-groups="tax">

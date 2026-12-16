@@ -384,7 +384,8 @@
                             says which. MTF is not offered for a short.</p>
                         <p>A trade import reads an optional Side column (Long or Short). A transaction import opens a short
                             from a sale with nothing open before it: always for F&amp;O, and for shares only when the file
-                            buys them back the same day. Trades saved as Sell before shorts existed are listed once on Home,
+                            buys them back the same day. A trade import with no Side column reads a row whose notes say short,
+                            sold to open, sell to open or STO as a short, and the preview lets you switch it back. Trades saved as Sell before shorts existed are listed once on Home,
                             for you to say whether each was a short or a buy sold later.</p>
                     </div>
                 </details>
@@ -1223,6 +1224,26 @@
                             before a contract you hold expires.</p>
                     </div>
                 </details>
+
+                <details class="faq-item" id="q-log-reminder">
+                    <summary>Can it remind me to log my trades?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. After 3 market days with no buy or sale logged, a notification reminds you, and tapping it
+                            opens Add trade. NSE holidays and weekends are not counted. Choose how many days and what time,
+                            or turn it off, in <strong>Settings › Reminders</strong>. It is on by default.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item" id="q-goals">
+                    <summary>Can I set goals?</summary>
+                    <div class="faq-answer">
+                        <p>Yes, on Pro: <strong>Settings › Goals</strong>. A period goal repeats each week, month, quarter
+                            or financial year &mdash; a profit target, a loss limit, a return, a win rate, a most-trades cap
+                            or rules followed &mdash; and past periods are kept as met or missed. A life goal is a sum you
+                            are working towards, with a projection of when you reach it. Progress shows as rings on
+                            Home.</p>
+                    </div>
+                </details>
             </section>
 
             <!-- ================= Privacy ================= -->
@@ -1337,8 +1358,8 @@
                     <div class="faq-answer">
                         <p>Trade journaling, core analytics and the essential charts. Some of the heavier analysis —
                             advanced insights, detailed reports, Monte Carlo, certain charts, the Home cards that
-                            compare periods and show dividend income — and importing contract notes and CDSL account
-                            statements sit behind a subscription, and are marked in the app.</p>
+                            compare periods and show dividend income, goals, F&amp;O payoff graphs — and importing
+                            contract notes and CDSL account statements sit behind a subscription, and are marked in the app.</p>
                     </div>
                 </details>
 
